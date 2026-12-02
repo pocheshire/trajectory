@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOycg8nnD2ZyejDoykBN1RzhTJw1RYfq42ro8H8A6gw=' 'sha256-WJu1gYdK/p10LpRNqBWzOwkHINpDkveuQKE8XkrlKYc=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-8DmlJqhqpY9wOzt1wV0cTmvhEKkmQFevvuyfbWOxS0c=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOycg8nnD2ZyejDoykBN1RzhTJw1RYfq42ro8H8A6gw=' 'sha256-WJu1gYdK/p10LpRNqBWzOwkHINpDkveuQKE8XkrlKYc=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-SqX6LbVHnguk43g/n42GxNhA2IW/6QjMF0H62ui9IVA=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -90,7 +91,7 @@
   .through-rates {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
 }
 </style>
-<style>.offline [hidden]{display:none!important}.offline .sync small{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}</style></head>
+<style>.offline [hidden]{display:none!important}.offline .sync small{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}.web-documents{margin:0 clamp(16px,4vw,48px) 28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.web-documents p{margin:0 0 8px;max-width:85ch}.web-documents details{margin:8px 0}.web-documents summary{cursor:pointer}.web-documents details p:first-of-type{margin-top:10px}</style></head>
 <body class="offline">
 <a class="skip" href="#main">К содержанию</a>
 <div class="shell">
@@ -106,6 +107,35 @@
 </aside>
 <div class="workspace"><header><div class="crumb"><span>Поиск работы</span><i data-icon="chevron"></i><strong id="crumb">Обзор</strong></div><div class="sync"><small id="sync-time"></small><button id="refresh" class="button" hidden><i data-icon="refresh"></i>Открыть XLSX</button><button type="button" class="text-button" id="offline-clear" hidden>Очистить данные</button></div></header>
 <main id="main" tabindex="-1"><div id="notice" role="status"></div><div id="content"><p>Открываем дашборд…</p></div></main>
+<footer class="web-documents">
+  <p>«Траектория» помогает вести поиск работы. Она показывает отклики, контакты и этапы из вашей таблицы,
+  рассчитывает конверсии и позволяет добавлять отклики через Google Таблицы.</p>
+  <p><a href="#privacy">Политика конфиденциальности</a> · <a href="#terms">Условия использования</a></p>
+  <details id="privacy">
+    <summary>Политика конфиденциальности</summary>
+    <p>При входе Google выдаёт сайту токен для работы с таблицей, которую вы выбираете в Google Picker.
+    «Траектория» получает право запрашивать выбранный файл через Google Drive и Google Sheets,
+    проверяет право редактора и читает первый лист. Она использует компании, отклики, контакты, даты,
+    статусы и заметки для отображения карточек и расчёта показателей.</p>
+    <p>Сайт отправляет изменения напрямую в Google Sheets после нажатия кнопки сохранения.
+    Содержимое открытой через Google таблицы, токен и черновики находятся в памяти текущей вкладки.
+    Они удаляются при её закрытии или перезагрузке. Данные обрабатываются в браузере.
+    «Траектория» не передаёт содержимое таблиц на сервер приложения и не использует его для рекламы.</p>
+    <p>При просмотре открытой таблицы по ссылке или импорте XLSX браузер может сохранить снимок
+    и отсрочки локально. Кнопка «Очистить данные» удаляет их. Вы можете отозвать выданный OAuth-доступ
+    в <a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer">настройках аккаунта Google</a>.</p>
+    <p>Вопросы о работе приложения можно задать в
+    <a href="https://github.com/pocheshire/trajectory/issues" target="_blank" rel="noreferrer">репозитории «Траектории»</a>.</p>
+  </details>
+  <details id="terms">
+    <summary>Условия использования</summary>
+    <p>Используйте таблицы, к которым у вашего аккаунта есть доступ. Для записи нужна роль редактора.
+    Выберите таблицу со структурой трекера и проверьте данные перед сохранением.</p>
+    <p>Через сайт можно добавлять отклики и сохранять причину завершения общения в Google Таблицу.
+    Записанные строки остаются в таблице после завершения сеанса и управляются средствами Google Sheets.</p>
+  </details>
+</footer>
+
 </div></div>
 <dialog id="defer-action"><div class="dialog-head"><span>Отложить действие</span><button class="icon-button" data-close aria-label="Закрыть">×</button></div><form id="defer-form"><h2 id="defer-company"></h2><p id="defer-description"></p><label for="defer-date">Вернуть в очередь</label><input type="date" id="defer-date" required><small>Действие вернётся в выбранную дату. Отсрочка сохраняется в этом браузере.</small><p id="defer-error" role="status"></p><button class="primary">Отложить</button></form></dialog>
 <dialog id="metric-detail" aria-label="Расшифровка показателя"></dialog>
@@ -1171,7 +1201,19 @@ function route(){
   const hash=location.hash.slice(1);
   view=hash==='applications/new'?(offlineDashboard&&!webGoogle?.configured?'applications':'newApplication'):/^applications\/\d+$/.test(hash)?'detail':titles[hash]?hash:'overview';
 }
-window.addEventListener('hashchange',()=>{route();render();window.scrollTo(0,0);});
+function openWebDocument(){
+  const documentId=location.hash.slice(1);
+  if(documentId!=='privacy'&&documentId!=='terms')return false;
+  const section=document.getElementById(documentId);
+  if(!section)return false;
+  section.open=true;
+  section.scrollIntoView();
+  return true;
+}
+window.addEventListener('hashchange',()=>{
+  if(openWebDocument())return;
+  route();render();window.scrollTo(0,0);
+});
 route();
 function heading(title,subtitle,date=false){
   return '<div class="page-title"><div><h1>'+title+'</h1><p class="subtitle">'+esc(subtitle)+'</p></div>'+(date?'<div class="date-label">'+icon('calendar')+formDate(data.today,{day:'numeric',month:'long',year:'numeric'})+'</div>':'')+'</div>';
@@ -1549,11 +1591,12 @@ if(webGoogle?.available)$('#write-settings').hidden=false;
 $('#source').setAttribute('aria-label','Источник данных');
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}));
 (async()=>{
-  if(offlineDashboard)render();
+  if(offlineDashboard){render();openWebDocument();}
   try{
     const state=await dashboardState();
     if(offlineDashboard && (busy||data))return;
     data=state.data;sourceUrl=data?.url || state.sourceUrl || '';render();
+    if(offlineDashboard)openWebDocument();
     if(sourceUrl&&!offlineDashboard)await sync(sourceUrl);
   }catch(error){
     if(offlineDashboard && (busy||data))return;
