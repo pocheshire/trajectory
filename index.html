@@ -3,7 +3,7 @@
 <head>
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOycg8nnD2ZyejDoykBN1RzhTJw1RYfq42ro8H8A6gw=' 'sha256-WJu1gYdK/p10LpRNqBWzOwkHINpDkveuQKE8XkrlKYc=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-SqX6LbVHnguk43g/n42GxNhA2IW/6QjMF0H62ui9IVA=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOycg8nnD2ZyejDoykBN1RzhTJw1RYfq42ro8H8A6gw=' 'sha256-uj0ASBF8Y+ld0HzIj91KeilxnvTCWGutC6dABfhUUZ4=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-yL86wNTkJXEDLskQ7Yt1haqV+ZCfIH8Kw7NTNXugmkc=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -78,6 +78,29 @@
   .registry-modes,.crm-method {padding-inline:13px}
   .crm-extra {margin-inline:13px}
 }
+
+.source-loading {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+}
+.source-loading:not(:empty) {margin-block:8px}
+.source-loading:not(:empty)::before {
+  content:"";
+  flex:none;
+  width:14px;
+  height:14px;
+  border:2px solid var(--control-line);
+  border-top-color:currentColor;
+  border-radius:50%;
+  animation:source-spin .8s linear infinite;
+}
+body:has(#settings[open]) #main .source-loading {display:none}
+@keyframes source-spin {to {transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce) {
+  .source-loading:not(:empty)::before {animation:none}
+}
 </style><style>.stats .stat{display:flex;flex-direction:column;text-align:left;color:inherit;background:var(--surface);border:0;border-radius:0;cursor:pointer}.stat .stat-top{width:100%}.stat:focus-visible{outline-offset:-4px}.stat[data-metric]:hover,.stat[data-go]:hover{background:var(--raised)}.metric-value{color:var(--ink);background:transparent;font:inherit;font-weight:600;border:0;padding:3px 4px;border-radius:4px;text-decoration:underline;text-underline-offset:3px}.metric-value:hover{background:var(--raised)}button.frow{color:inherit;background:transparent;border:0;width:100%;text-align:left;padding:0}.frow:hover span:first-child{text-decoration:underline}.weekly,.channels{margin:16px 0}.weekly summary,.outcome-group summary{font-weight:550;font-size:14px}.weekly p,.outcome-group p{font-size:13px;color:var(--muted);margin:6px 0}.weekly>details,.outcome-group,.metric-company{border-top:1px solid var(--line);padding:10px 0}.weekly .card-head,.channels h2{margin-bottom:12px}.weekly li,.outcome-group li,.metric-company li{font-size:13px;padding:2px 0;overflow-wrap:anywhere}.weekly ul,.outcome-group ul,.metric-company ul{padding-left:18px}.weekly>.method{margin-top:10px}.metric-contents{padding:14px 20px;overflow-wrap:anywhere}.metric-contents .dim{margin-bottom:10px}#metric-detail{width:min(640px,calc(100% - 26px))}.conversion .metric-value{white-space:nowrap}.outcomes-button{border:0;background:transparent;color:var(--ink);padding:3px 0;text-align:left;font-size:12px;text-decoration:underline;text-underline-offset:3px}.vacancy.qualified-vacancy{border-left:3px solid var(--accent);padding-left:9px}.qualified-vacancy span small{display:block;color:var(--muted)}
 
 .record.counted-contact{border-left:3px solid var(--accent);padding-left:9px}
@@ -106,7 +129,7 @@
 <div class="side-bottom"><button id="source"><i data-icon="sheet"></i><span>Источник данных<small>Google Таблица или XLSX</small></span><i data-icon="chevron"></i></button></div>
 </aside>
 <div class="workspace"><header><div class="crumb"><span>Поиск работы</span><i data-icon="chevron"></i><strong id="crumb">Обзор</strong></div><div class="sync"><small id="sync-time"></small><button id="refresh" class="button" hidden><i data-icon="refresh"></i>Открыть XLSX</button><button type="button" class="text-button" id="offline-clear" hidden>Очистить данные</button></div></header>
-<main id="main" tabindex="-1"><div id="notice" role="status"></div><div id="content"><p>Открываем дашборд…</p></div></main>
+<main id="main" tabindex="-1"><div id="notice" role="status"></div><div class="source-loading" role="status"></div><div id="content"><p>Открываем дашборд…</p></div></main>
 <footer class="web-documents">
   <p>«Траектория» помогает вести поиск работы. Она показывает отклики, контакты и этапы из вашей таблицы,
   рассчитывает конверсии и позволяет добавлять отклики через Google Таблицы.</p>
@@ -139,7 +162,7 @@
 </div></div>
 <dialog id="defer-action"><div class="dialog-head"><span>Отложить действие</span><button class="icon-button" data-close aria-label="Закрыть">×</button></div><form id="defer-form"><h2 id="defer-company"></h2><p id="defer-description"></p><label for="defer-date">Вернуть в очередь</label><input type="date" id="defer-date" required><small>Действие вернётся в выбранную дату. Отсрочка сохраняется в этом браузере.</small><p id="defer-error" role="status"></p><button class="primary">Отложить</button></form></dialog>
 <dialog id="metric-detail" aria-label="Расшифровка показателя"></dialog>
-<dialog id="settings"><div class="dialog-head"><span>Источник данных</span><button class="icon-button" data-close aria-label="Закрыть"><i data-icon="close"></i></button></div><form id="connect"><h2>Подключить таблицу</h2><p>Вставьте ссылку на Google Таблицу с доступом на чтение по ссылке. Копия для просмотра сохранится на этом компьютере.</p><label for="url">Ссылка на таблицу</label><input type="url" id="url" placeholder="https://docs.google.com/spreadsheets/d/…" required><p id="source-error" role="status"></p><div class="actions"><button id="connect-submit" class="primary">Загрузить данные</button><button type="button" class="button" data-import-xlsx>Выбрать XLSX</button></div></form><section id="write-settings" hidden>
+<dialog id="settings"><div class="dialog-head"><span>Источник данных</span><button class="icon-button" data-close aria-label="Закрыть"><i data-icon="close"></i></button></div><form id="connect"><h2>Подключить таблицу</h2><p>Вставьте ссылку на Google Таблицу с доступом на чтение по ссылке. Копия для просмотра сохранится на этом компьютере.</p><label for="url">Ссылка на таблицу</label><input type="url" id="url" placeholder="https://docs.google.com/spreadsheets/d/…" required><p id="source-error" role="status"></p><div class="source-loading" role="status"></div><div class="actions"><button id="connect-submit" class="primary">Загрузить данные</button><button type="button" class="button" data-import-xlsx>Выбрать XLSX</button></div></form><section id="write-settings" hidden>
   <h3>Запись в Google Таблицы</h3>
   <p id="writer-status"></p>
   <button type="button" id="oauth" class="primary" hidden>Войти через Google</button>
@@ -506,8 +529,7 @@
                                  history: saved.history}), day);
   }
 
-  async function connectGoogle(login, day) {
-    const url = await login;
+  async function connectGoogle(url, day) {
     try {
       return await loadGoogle(url, day);
     } catch (error) {
@@ -1136,6 +1158,11 @@ function setNotice(message){
   const n=$('#notice');n.className=message?'notice':'';
   n.innerHTML=message?'<span>'+esc(message)+'</span><button class="text-button" data-source>Источник данных</button>':'';
 }
+function setSourceLoading(on){
+  document.querySelectorAll('.source-loading').forEach(status=>{
+    status.textContent=on?'Загружаем данные таблицы…':'';
+  });
+}
 function setBusy(on){
   busy=on;$('#refresh').disabled=on;
   $('#connect-submit').disabled=on;
@@ -1145,13 +1172,15 @@ function setBusy(on){
 function refreshButtonLabel(){
   $('#refresh').innerHTML=icon('refresh')+(busy?'Загрузка…':offlineDashboard&&!usingGoogleLink()?'Открыть XLSX':'Обновить');
 }
-async function loadOffline(load){
+async function loadOffline(load, sourceSelection){
   if(busy)return;
   const previous=data?.url;
-  setBusy(true);setNotice('Читаем таблицу…');
+  setBusy(true);setNotice('');
   $('#source-error').textContent='';
   try{
-    const result=await load();
+    const source=sourceSelection?await sourceSelection:undefined;
+    setSourceLoading(true);
+    const result=await load(source);
     data=result.data;sourceUrl=data.url;
     if($('#settings').open)$('#settings').close();
     if(previous!==data.url){navigate('overview');route();}
@@ -1161,7 +1190,7 @@ async function loadOffline(load){
     if($('#settings').open){setNotice('');$('#source-error').textContent=error.message;}
     else setNotice(error.message+(data?' Показана сохранённая копия.':''));
   }
-  finally{setBusy(false);}
+  finally{setSourceLoading(false);setBusy(false);}
 }
 function loadOfflineFile(event){
   const input=event.currentTarget, file=input.files[0];
@@ -1177,6 +1206,7 @@ async function dashboardState(){
 async function sync(url,connecting=false){
   if(busy)return;
   setBusy(true);setNotice('');$('#source-error').textContent='';
+  setSourceLoading(true);
   try{
     const resp=await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
     const body=await resp.json();if(!resp.ok)throw Error(body.error);
@@ -1188,7 +1218,7 @@ async function sync(url,connecting=false){
     if(connecting && $('#settings').open)$('#source-error').textContent=msg;
     else setNotice(msg+(data?' Показана сохранённая копия.':''));
     if(!data)render();
-  }finally{setBusy(false);}
+  }finally{setSourceLoading(false);setBusy(false);}
 }
 function navigate(next){location.hash=next;}
 $('.skip').addEventListener('click', event => {
@@ -1534,7 +1564,7 @@ async function oauthWeb(){
   if(!webGoogle.isReady())return prepareWebLogin();
   const login=webGoogle.connect();
   $('#settings').close();
-  await loadOffline(()=>offlineDashboard.connectGoogle(login,calendarDay()));
+  await loadOffline(url=>offlineDashboard.connectGoogle(url,calendarDay()),login);
 }
 async function oauth(){
   if(offlineDashboard)return oauthWeb();
