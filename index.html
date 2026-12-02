@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="3ae55c4975725d937af8724305a7e86302e9ab241ceeebf59b119571ba8722c7">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZM2FzN8R2hwHK8jR8zrhu38pz+qPUSnPO9+mTmwV0A=' 'sha256-wFULwxvN0v3cNwxI3OOSGWJ2+qaT0vF7k4zIXEUoxiM=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-nNcG6p2st1K8nxY5madqWg19XkpHUKpcAYdZX8g0Qr8=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZM2FzN8R2hwHK8jR8zrhu38pz+qPUSnPO9+mTmwV0A=' 'sha256-wFULwxvN0v3cNwxI3OOSGWJ2+qaT0vF7k4zIXEUoxiM=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-DELOyQgyHyRJghOM2dBI5aTtVmcHra1AYZWoxxudCHI=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -60,12 +60,14 @@
 .crm-method {padding:0 20px 12px}
 .crm-board {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 20px 20px}
 .crm-column {min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:11px}
+.crm-column.is-drop-target {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .crm-column h3 {display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px;font-size:13px;letter-spacing:0}
 .crm-column .count,.crm-extra .count {font-variant-numeric:tabular-nums}
 .crm-cards {display:grid;gap:7px;list-style:none;padding:0 8px 8px;margin:0}
 .crm-card {display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;overflow-wrap:anywhere}
 .crm-card:hover {background:var(--raised);border-color:var(--control-line)}
-.crm-card-link {display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-decoration:none}
+.crm-card-link[draggable="true"] {cursor:grab}
+.crm-card-link.is-dragging {opacity:.55;cursor:grabbing}
 .crm-card-link:hover strong {text-decoration:underline}
 .crm-card strong {font-weight:600}
 .crm-card small {font-size:12px;color:var(--muted)}
@@ -213,6 +215,7 @@
   <div class="dialog-head"><span>Редактирование отклика</span><button type="button" class="icon-button" data-close aria-label="Закрыть">×</button></div>
   <form id="application-edit-form">
     <h2 id="application-editor-title"></h2>
+    <p id="application-edit-drop" hidden></p>
     <fieldset id="application-edit-fields">
       <label for="edit-contact">Контакт и вакансия</label>
       <select id="edit-contact"></select>
@@ -1452,6 +1455,8 @@ let data, sourceUrl='', busy=false, weeks=8, view=titles[location.hash.slice(1)]
 const filters = {queue:{query:'',kind:'all'},applications:{query:'',kind:'all'}};
 const applicationModes = {status:'По статусу', stage:'По этапу', list:'Список'};
 const crmStatuses = {outreach:'Отклик + пуш в ЛС', dialogue:'Ответ / переписка', ignored:'Игнор', rejected:'Отказ'};
+const crmStatusValues = {outreach:['отклик','пуш в лс','отклик + пуш в лс'],
+  dialogue:['ответ/переписка','ответ'],ignored:['игнор'],rejected:['отказ']};
 const crmStages = {2:'Скрининг', 3:'Собес', 4:'Финал', 5:'Оффер'};
 const stageFields = {2:'screen',3:'interview',4:'final',5:'offer'};
 const editLabels = {status:'Статус контакта',screen:'Скрининг',interview:'Собеседование',final:'Финал',offer:'Оффер'};
@@ -1462,6 +1467,7 @@ const editChoices = {
   offer:['оффер есть!','не было','отказ']
 };
 let applicationEdit;
+let crmDrag;
 let applicationMode = 'status';
 const fullDateFormat = new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 const shortDateFormat = new Intl.DateTimeFormat('ru-RU',{timeZone:'UTC',day:'numeric',month:'short'});
@@ -1771,7 +1777,7 @@ function matching(){
   const items=view==='queue'?queue(f.kind):applicationsOfKind(f.kind);
   return s?items.filter(i=>searchText(i).includes(s)):items;
 }
-function crmCard({item, company, mark, stage}, byStage){
+function crmCard({item, company, mark}, byStage){
   const status = item?.crmStatus;
   const stageStatus = status === 'review' ? 'Уточнить статус' : (crmStatuses[status] || 'Без статуса');
   const label = item && (byStage ? stageStatus : crmStages[item.stage]);
@@ -1780,9 +1786,10 @@ function crmCard({item, company, mark, stage}, byStage){
     vacancies+' '+plural(vacancies,'вакансия','вакансии','вакансий')+(item.last ? ' · '+shortDate(item.last) : '');
   const content = '<strong>'+esc(company)+'</strong><small>'+esc(meta)+'</small>'+
     (label ? '<span class="badge '+esc(status)+'">'+label+'</span>' : '');
-  const recordRow = mark ? Number(mark.cell.match(/\d+$/)?.[0]) : 0;
-  return '<li class="crm-card">'+(item ? '<a class="crm-card-link" href="#applications/'+item.row+'">'+content+'</a>' : content)+
-    (item && canWrite() ? editButton(item, recordRow || 0, stageFields[stage] || 'status', 'Изменить') : '')+'</li>';
+  if(!item)return '<li class="crm-card">'+content+'</li>';
+  const recordRow = Number(mark?.cell.match(/\d+$/)?.[0]) || 0;
+  return '<li><a class="crm-card crm-card-link" href="#applications/'+item.row+'" draggable="'+canWrite()+
+    '" data-crm-application="'+item.row+'" data-crm-record="'+recordRow+'">'+content+'</a></li>';
 }
 function crmStageGroups(items, includeUnassigned){
   const selected = new Map(items.map(item => [item.row, item]));
@@ -1794,7 +1801,7 @@ function crmStageGroups(items, includeUnassigned){
       const item = selected.get(block.row);
       if(!item && !(includeUnassigned && block.row === null)) continue;
       if(item) marked.add(item.row);
-      for(const mark of block.entries) groups[key].push({item, company:block.company, mark,stage:key});
+      for(const mark of block.entries) groups[key].push({item, company:block.company, mark});
     }
   }
   for(const item of items){
@@ -1824,8 +1831,46 @@ function crmBoard(items, mode, filtered){
     return group ? '<details class="crm-extra" data-crm-group="'+key+'"'+(filtered ? ' open' : '')+'><summary>'+label+
       ' <span class="count">'+group.length+'</span></summary>'+cards(group)+'</details>' : '';
   }).join('');
-  const method = byStage ? '<p class="dim crm-method">Колонки считают строки этапов, включая отметки «не было». Один отклик может появиться в нескольких колонках.</p>' : '';
-  return method+'<div class="crm-board">'+grid+'</div>'+extra;
+  const instructions = [canWrite()?'Перетащите карточку в нужную колонку.':'',
+    byStage?'Один отклик может появиться в нескольких колонках. Учитываются и отметки «не было».':''].filter(Boolean).join(' ');
+  return (instructions?'<p class="dim crm-method">'+instructions+'</p>':'')+'<div class="crm-board">'+grid+'</div>'+extra;
+}
+function startCrmDrag(event){
+  const card=event.target.closest?.('.crm-card-link[draggable="true"]');
+  if(!card)return;
+  if(busy || !event.dataTransfer){event.preventDefault();return;}
+  finishCrmDrag();
+  crmDrag={card,mode:applicationMode,source:card.closest('[data-crm-column]'),target:null};
+  event.dataTransfer.setData('application/x-trajectory-crm','move');
+  event.dataTransfer.effectAllowed='move';
+  card.classList.add('is-dragging');
+}
+function crmDropColumn(event){
+  if(!crmDrag || !crmDrag.card.isConnected || busy || view!=='applications' || applicationMode!==crmDrag.mode)return null;
+  const column=event.target.closest?.('[data-crm-column]');
+  return column===crmDrag.source?null:column;
+}
+function showCrmDropTarget(column){
+  if(!crmDrag || crmDrag.target===column)return;
+  crmDrag.target?.classList.remove('is-drop-target');
+  crmDrag.target=column;
+  column?.classList.add('is-drop-target');
+}
+function finishCrmDrag(){
+  showCrmDropTarget(null);
+  crmDrag?.card.classList.remove('is-dragging');
+  crmDrag=undefined;
+}
+function dropCrmCard(event){
+  const column=crmDropColumn(event);
+  if(!column){finishCrmDrag();return;}
+  event.preventDefault();
+  const {card,mode}=crmDrag;
+  const key=column.dataset.crmColumn;
+  finishCrmDrag();
+  card.focus({preventScroll:true});
+  openApplicationEditor(Number(card.dataset.crmApplication),Number(card.dataset.crmRecord),mode==='stage'?stageFields[key]:'status',
+    mode==='stage'?{label:editLabels[stageFields[key]]}:{label:crmStatuses[key],values:crmStatusValues[key]});
 }
 function drawList(){
   const items=matching();
@@ -1913,26 +1958,39 @@ function applicationComments(item){
 function editorContact(){
   return applicationEdit.item.records.find(record=>record.row===Number($('#edit-contact').value));
 }
+function suggestedCrmStatus(record,choices){
+  const values=applicationEdit.drop?.values;
+  const normalize=value=>value.trim().toLocaleLowerCase('ru').replace(/\s+/g,' ');
+  if(!values || values.includes(normalize(record.status)))return record.status;
+  for(const value of values){
+    const option=choices.find(choice=>normalize(choice)===value);
+    if(option)return option;
+  }
+  return record.status;
+}
 function renderEditProgress(){
   const record=editorContact();
   const changes=applicationEdit.changes.get(record.row) || {};
   $('#edit-progress').innerHTML=Object.entries(editLabels).map(([field,label])=>{
-    const current=changes[field] ?? record[field];
-    const choices=new Set(['',...(data.editOptions?.[record.row]?.[field] || editChoices[field]),record[field],current]);
+    const available=data.editOptions?.[record.row]?.[field] || editChoices[field];
+    const current=changes[field] ?? (field==='status'?suggestedCrmStatus(record,available):record[field]);
+    const choices=new Set(['',...available,record[field],current]);
     const options=[...choices].map(value=>'<option value="'+esc(value)+'"'+(current===value?' selected':'')+'>'+
       esc(value || 'Без отметки')+'</option>').join('');
     return '<div><label for="edit-'+field+'">'+label+'</label><select id="edit-'+field+'" data-progress-field="'+field+'">'+options+'</select></div>';
   }).join('');
 }
-function openApplicationEditor(button){
+function openApplicationEditor(row,selectedRow,field,drop){
   if(busy)return;
   if(!data.writer.connected){sourceDialog();return;}
-  const item=data.items.find(entry=>entry.row===Number(button.dataset.editApplication));
+  const item=data.items.find(entry=>entry.row===row);
   if(!item)return;
-  applicationEdit={item,url:data.url,changes:new Map()};
+  applicationEdit={item,url:data.url,changes:new Map(),drop};
   $('#application-editor-title').textContent=item.company;
-  const field=button.dataset.editField;
-  const recordRow=Number(button.dataset.editRow) || item.statusEvidence?.[0]?.row || item.records[0].row;
+  const dropHint=$('#application-edit-drop');
+  dropHint.hidden=!drop;
+  dropHint.textContent=drop?'Колонка «'+drop.label+'». '+(drop.values?'Выберите контакт и проверьте его статус. Общий статус отклика учитывает все контакты.':'Укажите отметку этапа для выбранного контакта.'):'';
+  const recordRow=selectedRow || item.statusEvidence?.[0]?.row || item.records[0].row;
   const options=item.records.map(record=>'<option value="'+record.row+'">'+esc((record.contact || 'Контакт не указан')+
     ' · строка '+record.row+' · вакансия '+record.vacancyRow)+'</option>');
   $('#edit-contact').innerHTML=options.join('');
@@ -1943,17 +2001,25 @@ function openApplicationEditor(button){
   $('#edit-comment').value='';
   $('#application-edit-message').textContent='';
   $('#application-editor').showModal();
-  (Number(button.dataset.editRow)?$('#edit-'+field):$('#edit-contact')).focus();
+  (selectedRow || drop&&!drop.values?$('#edit-'+field):$('#edit-contact')).focus();
 }
 async function saveApplicationEdit(event){
   event.preventDefault();
   if(busy || !applicationEdit)return;
-  const {item,url,changes}=applicationEdit;
+  const {item,url,changes,drop}=applicationEdit;
+  const drafts=new Map(changes);
+  if(drop?.values){
+    const row=editorContact().row;
+    drafts.set(row,{...drafts.get(row),status:$('#edit-status').value});
+  }
+  const updates=item.records.flatMap(record=>{
+    const fields=Object.fromEntries(Object.entries(drafts.get(record.row) || {}).filter(([field,value])=>record[field]!==value));
+    return Object.keys(fields).length?[{row:record.row,fields}]:[];
+  });
   const comment=$('#edit-comment').value.trim();
   const message=$('#application-edit-message');
-  if(!comment && !changes.size){message.textContent='Измените статус, этап или добавьте комментарий.';return;}
-  const request={url,row:item.row,company:item.company,revision:item.revision,comment,
-    changes:[...changes].map(([row,fields])=>({row,fields}))};
+  if(!comment && !updates.length){message.textContent='Измените статус, этап или добавьте комментарий.';return;}
+  const request={url,row:item.row,company:item.company,revision:item.revision,comment,changes:updates};
   const dialog=$('#application-editor');
   const controls=[...dialog.querySelectorAll('fieldset,button')];
   setBusy(true);
@@ -1971,7 +2037,7 @@ async function saveApplicationEdit(event){
     dialog.close();
     render();
     setNotice('Отклик обновлён.');
-    ($('[data-edit-application="'+item.row+'"]') || $('#kind') || $('#refresh')).focus();
+    ($('[data-edit-application="'+item.row+'"]') || $('[data-crm-application="'+item.row+'"]') || $('#kind') || $('#refresh')).focus();
   }catch(error){
     message.textContent=error.message;
   }finally{
@@ -2095,7 +2161,7 @@ document.addEventListener('click',e=>{
   }
   else if(b.hasAttribute('data-reason')){filters.queue.kind=filters.queue.kind===b.dataset.reason?'all':b.dataset.reason;render();document.querySelector('[data-reason="'+b.dataset.reason+'"]')?.focus();}
   else if(b.hasAttribute('data-go'))navigate(b.dataset.go);
-  else if(b.hasAttribute('data-edit-application'))openApplicationEditor(b);
+  else if(b.hasAttribute('data-edit-application'))openApplicationEditor(Number(b.dataset.editApplication),Number(b.dataset.editRow),b.dataset.editField);
   else if(b.id==='oauth')oauth();
   else if(b.id==='oauth-disconnect'){
     offlineDashboard.disconnectGoogle();webWriterSettings();render();
@@ -2120,13 +2186,27 @@ document.addEventListener('change',e=>{
   if(e.target.hasAttribute('data-progress-field')){
     const record=editorContact(), field=e.target.dataset.progressField;
     const changes=applicationEdit.changes.get(record.row) || {};
-    if(e.target.value===record[field])delete changes[field];else changes[field]=e.target.value;
+    if(e.target.value===record[field] && !(field==='status' && applicationEdit.drop?.values))delete changes[field];
+    else changes[field]=e.target.value;
     if(Object.keys(changes).length)applicationEdit.changes.set(record.row,changes);
     else applicationEdit.changes.delete(record.row);
   }
   if(e.target.id==='weeks'){weeks=Number(e.target.value);render();$('#weeks').focus();}
   if(e.target.id==='kind'){filters[view].kind=e.target.value;render();$('#kind').focus();}
 });
+document.addEventListener('dragstart',startCrmDrag);
+document.addEventListener('dragover',event=>{
+  const column=crmDropColumn(event);
+  showCrmDropTarget(column);
+  if(!column)return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect='move';
+});
+document.addEventListener('dragleave',event=>{
+  if(crmDrag?.target?.contains(event.target) && !crmDrag.target.contains(event.relatedTarget))showCrmDropTarget(null);
+});
+document.addEventListener('drop',dropCrmCard);
+document.addEventListener('dragend',finishCrmDrag);
 $('#application-edit-form').addEventListener('submit',saveApplicationEdit);
 $('#application-editor').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
 $('#application-editor').addEventListener('close',()=>{applicationEdit=undefined;});
