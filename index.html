@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="3ae55c4975725d937af8724305a7e86302e9ab241ceeebf59b119571ba8722c7">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DMFiZjAfyLXT4MCiuAHqGsZcd2pZO5M6Dtrbp6fmnAA=' 'sha256-XKgXsym5NEEi+d+aBNmZLUiJ96cs9mYNS0D8pzrgdGw=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-l5absb4smW7rT7GbaJha3AE3ZBVXOXmsUnPeGTItOXM=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZM2FzN8R2hwHK8jR8zrhu38pz+qPUSnPO9+mTmwV0A=' 'sha256-wFULwxvN0v3cNwxI3OOSGWJ2+qaT0vF7k4zIXEUoxiM=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-ygh+Qxb/pnYml+vFFSgWCc1Ys/97z7nt63FDCJVhk7Q=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -181,9 +181,10 @@
     проверяет право редактора и читает первый лист. Она использует компании, отклики, контакты, даты,
     статусы и заметки для отображения карточек и расчёта показателей.</p>
     <p>Сайт отправляет изменения напрямую в Google Sheets после нажатия кнопки сохранения.
-    Браузер может сохранить снимок таблицы на время сеанса вкладки, чтобы показать его после перезагрузки.
-    Кнопки «Завершить сеанс записи» и «Очистить данные» удаляют этот снимок из хранилища вкладки.
-    Токен и черновики хранятся в памяти открытой страницы. Для записи после перезагрузки нужен новый вход.
+    Браузер может сохранить снимок таблицы и зашифрованный токен доступа на время сеанса вкладки.
+    После перезагрузки вкладки токен действует до срока, установленного Google. Ключ шифрования хранится в браузере.
+    Кнопки «Завершить сеанс записи» и «Очистить данные» удаляют снимок и токен из хранилища вкладки.
+    Черновики хранятся в памяти открытой страницы.
     Данные обрабатываются в браузере.
     «Траектория» не передаёт содержимое таблиц на сервер приложения и не использует его для рекламы.</p>
     <p>При просмотре открытой таблицы по ссылке или импорте XLSX браузер может сохранить снимок
@@ -309,14 +310,102 @@ self.addEventListener('message', async event => {
   const credentials = JSON.parse(document.getElementById('google-config')?.textContent || 'null');
   const configured = available && Boolean(credentials);
   const scope = 'https://www.googleapis.com/auth/drive.file';
+  const sessionKey = 'trajectory:google-access';
   const sheetsUrl = 'https://sheets.googleapis.com/v4/spreadsheets/';
   const missingSession = 'Подключите Google заново в разделе «Источник данных».';
   const gridFields = 'sheets(properties(index,title,sheetId),merges,' +
     'data(startRow,startColumn,rowData(values(formattedValue,effectiveValue,userEnteredValue,hyperlink,textFormatRuns,' +
     'dataValidation(condition(type,values),strict)))))';
   let session;
+  let expirationTimer;
   let libraries;
   let ready = false;
+
+  async function wrappingKey(create) {
+    const candidate = create && await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, false,
+                                                               ['encrypt', 'decrypt']);
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('trajectory-google-access', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('keys');
+      open.onblocked = () => reject(new Error('Google key storage is blocked'));
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const transaction = db.transaction('keys', create ? 'readwrite' : 'readonly');
+        const store = transaction.objectStore('keys');
+        const read = store.get('tab-session');
+        let key;
+        read.onsuccess = () => {
+          key = read.result || candidate;
+          if (!read.result && candidate) store.add(candidate, 'tab-session');
+        };
+        transaction.oncomplete = () => { db.close(); resolve(key); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
+      };
+    });
+  }
+
+  function forgetSession() {
+    try { sessionStorage.removeItem(sessionKey); } catch { /* Tab storage is disabled. */ }
+  }
+
+  function activate(current) {
+    clearTimeout(expirationTimer);
+    session = current;
+    expirationTimer = setTimeout(disconnect, current.expires - Date.now());
+  }
+
+  function sessionMetadata(id, expires) {
+    return new TextEncoder().encode(JSON.stringify([credentials.clientId, id, expires]));
+  }
+
+  function encodeBytes(bytes) {
+    return btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  }
+
+  function decodeBytes(value) {
+    return Uint8Array.from(atob(value), character => character.charCodeAt(0));
+  }
+
+  async function remember(id) {
+    if (!connected(id)) return;
+    const current = session;
+    try {
+      const key = await wrappingKey(true);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const {expires, token} = current;
+      const encrypted = await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: sessionMetadata(id, expires)},
+                                                    key, new TextEncoder().encode(token));
+      if (session === current && expires > Date.now()) {
+        sessionStorage.setItem(sessionKey, JSON.stringify({id, expires, iv: encodeBytes(iv), data: encodeBytes(encrypted)}));
+      }
+    } catch { /* The active connection can still be used until the page closes. */ }
+  }
+
+  async function resume(id) {
+    if (!configured || session) return;
+    let stored;
+    try {
+      stored = sessionStorage.getItem(sessionKey);
+      if (!stored) return;
+      const {id: storedId, expires, iv, data} = JSON.parse(stored);
+      if (!id || id !== storedId || !Number.isFinite(expires) || expires <= Date.now()) {
+        forgetSession();
+        return;
+      }
+      const key = await wrappingKey(false);
+      const decrypted = await crypto.subtle.decrypt({name: 'AES-GCM', iv: decodeBytes(iv),
+        additionalData: sessionMetadata(id, expires)}, key, decodeBytes(data));
+      if (!session && sessionStorage.getItem(sessionKey) === stored) {
+        if (expires > Date.now()) activate({id, expires, token: new TextDecoder().decode(decrypted)});
+        else forgetSession();
+      }
+    } catch {
+      try {
+        if (sessionStorage.getItem(sessionKey) === stored) forgetSession();
+      } catch { /* Tab storage is disabled. */ }
+    }
+  }
 
   function loadScript(src) {
     return new Promise((resolve, reject) => {
@@ -357,11 +446,14 @@ self.addEventListener('message', async event => {
         scope,
         include_granted_scopes: false,
         callback(response) {
-          if (!response.access_token || !google.accounts.oauth2.hasGrantedAllScopes(response, scope)) {
+          const duration = Number(response.expires_in) * 1000;
+          if (typeof response.access_token !== 'string' || !response.access_token ||
+              !Number.isFinite(duration) || duration <= 0 ||
+              !google.accounts.oauth2.hasGrantedAllScopes(response, scope)) {
             reject(new Error('Google не предоставил доступ. Проверьте настройки OAuth и разрешите доступ к выбранной таблице.'));
             return;
           }
-          resolve({token: response.access_token, expires: Date.now() + Number(response.expires_in) * 1000});
+          resolve({token: response.access_token, expires: Date.now() + duration});
         },
         error_callback: () => reject(cancelled)
       });
@@ -429,16 +521,21 @@ self.addEventListener('message', async event => {
     if (access.capabilities?.canEdit !== true) {
       throw new Error('Выберите таблицу, которую этот аккаунт может редактировать.');
     }
-    session = {...current, id};
+    if (current.expires <= Date.now()) throw new Error(missingSession);
+    forgetSession();
+    activate({...current, id});
     return 'https://docs.google.com/spreadsheets/d/' + id + '/edit';
   }
 
   function connected(id) {
-    return Boolean(id && session?.id === id && Date.now() < session.expires);
+    if (session && session.expires <= Date.now()) disconnect();
+    return Boolean(id && session?.id === id);
   }
 
   function disconnect() {
+    clearTimeout(expirationTimer);
     session = undefined;
+    forgetSession();
   }
 
   function request(id, {url = sheetsUrl + id, params = {}, body} = {}) {
@@ -462,7 +559,7 @@ self.addEventListener('message', async event => {
   }
 
   globalThis.trajectoryGoogle = {
-    available, configured, prepare, isReady: () => ready, connect, connected, disconnect, request, grid
+    available, configured, prepare, isReady: () => ready, connect, connected, remember, resume, disconnect, request, grid
   };
 })();
 </script>
@@ -521,6 +618,7 @@ self.addEventListener('message', async event => {
   const initialReport = initial?.report;
   let latest = initial?.reportVersion === reportVersion && initialReport?.url === initial.raw.url &&
     Array.isArray(initialReport?.items) ? withWriter(initialReport) : undefined;
+  let sessionRestore;
   let worker;
   let startingEngine;
   let releaseEngine;
@@ -711,7 +809,9 @@ self.addEventListener('message', async event => {
 
   async function connectGoogle(url, day) {
     try {
-      return await loadGoogle(url, day);
+      const result = await loadGoogle(url, day);
+      if (result.persisted) await google.remember(googleSheetId(url));
+      return result;
     } catch (error) {
       google.disconnect();
       throw error;
@@ -835,6 +935,8 @@ self.addEventListener('message', async event => {
   }
 
   async function state(day) {
+    sessionRestore ??= google.resume(saved.raw?.authenticated ? googleSheetId(saved.raw.url) : null);
+    await sessionRestore;
     if (!saved.raw) return {data: null};
     if (latest?.today !== day) {
       const raw = saved.raw;
@@ -1935,7 +2037,7 @@ function webWriterSettings(){
   const connected=data?.writer.connected;
   const configured=webGoogle.configured;
   $('#writer-status').textContent=connected?'Google подключён к текущей таблице.':configured
-    ?'Выберите аккаунт Google и таблицу. Снимок хранится в сеансе этой вкладки. Для записи после перезагрузки войдите снова.'
+    ?'Выберите аккаунт Google и таблицу. Браузер может сохранить подключение в этой вкладке до истечения доступа.'
     :'Вход через Google пока недоступен. Для сайта ещё не настроено подключение.';
   $('#oauth').hidden=!configured||Boolean(connected);
   $('#oauth-disconnect').hidden=!connected;
