@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6kcxA4oksS46o5aGYw4yJXfVW0PsUvYTFho8RvWSD4A=' 'sha256-hAydy9GFv3lixfmVPof7zkkgghE/MKAChBYpdeBdWeI=' 'sha256-FZn+KdBZFT3basM4Tul/qtHqDOlcHV8cwA2Va7zNMY8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-tArinzRZHa5d5E7GnVbvgCx6Rr3x6i/ReS9aSOaN1+8=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6kcxA4oksS46o5aGYw4yJXfVW0PsUvYTFho8RvWSD4A=' 'sha256-WJu1gYdK/p10LpRNqBWzOwkHINpDkveuQKE8XkrlKYc=' 'sha256-FZn+KdBZFT3basM4Tul/qtHqDOlcHV8cwA2Va7zNMY8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-nJwY/yQENcFmWIT5KhxpzcwejvmAGkFbWvsOdega2yI=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -417,7 +417,7 @@
   function googleSheetId(source) {
     let url;
     try { url = new URL(source.trim()); } catch { return ''; }
-    if (url.protocol !== 'https:' || url.host !== 'docs.google.com' ||
+    if (!['https:', 'http:'].includes(url.protocol) || url.host !== 'docs.google.com' ||
         url.username || url.password) return '';
     return /^\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{2,})(?:\/|$)/.exec(url.pathname)?.[1] ?? '';
   }
@@ -1173,7 +1173,7 @@ $('.skip').addEventListener('click', event => {
 });
 function route(){
   const hash=location.hash.slice(1);
-  view=hash==='applications/new'?'newApplication':/^applications\/\d+$/.test(hash)?'detail':titles[hash]?hash:'overview';
+  view=hash==='applications/new'?(offlineDashboard&&!webGoogle?.available?'applications':'newApplication'):/^applications\/\d+$/.test(hash)?'detail':titles[hash]?hash:'overview';
 }
 window.addEventListener('hashchange',()=>{route();render();window.scrollTo(0,0);});
 route();
@@ -1362,6 +1362,7 @@ function registry(){
     '<section class="card panel">'+modeButtons+'<div class="filters"><label>'+icon('search')+'<input id="search" type="search" aria-label="Поиск компании или контакта" placeholder="Компания или контакт" value="'+esc(f.query)+'"></label><select id="kind" aria-label="'+(isQueue?'Причина предупреждения':'Статус отклика')+'">'+Object.entries(opts).map(([k,v])=>'<option value="'+k+'" '+(f.kind===k?'selected':'')+'>'+v+'</option>').join('')+'</select><small id="result-count" class="dim" aria-live="polite"></small></div>'+(!isQueue && applicationMode === 'list' ? listHeader() : '')+'<div id="results" class="list"></div></section>';
 }
 function render(){
+  if(view==='newApplication'&&data&&!canWrite())view='applications';
   document.querySelectorAll('[data-view]').forEach(b=>{
     const selected=b.dataset.view===((view==='detail'||view==='newApplication')?'applications':view);
     b.classList.toggle('active',selected);b.setAttribute('aria-label',titles[b.dataset.view]);
@@ -1385,10 +1386,7 @@ function render(){
   $('#queue-count').textContent=queue().length;
   $('#sync-time').textContent=offlineDashboard&&!usingGoogleLink()?data.sourceName:'Данные на '+clockDate(data.synced);
   if(offlineDashboard)$('#sync-time').title=data.sourceName;
-  if(view==='newApplication'){
-    if(canWrite()){NewApplication.renderPage(data);return;}
-    view='applications';
-  }
+  if(view==='newApplication'){NewApplication.renderPage(data);return;}
   $('#content').innerHTML=detailView?detail(Number(location.hash.split('/')[1])):view==='analytics'?analytics():view==='overview'?overview():registry();
   if(view==='queue'||view==='applications')drawList();
 }
@@ -1400,7 +1398,7 @@ function cellLink(range){
     url.hash='gid='+data.gid+'&range='+range;
     return url.href;
   }
-  if(offlineDashboard)return usingGoogleLink()?data.url:'';
+  if(offlineDashboard)return '';
   const fallback=new URL('/sheet-cell',location.origin);
   fallback.search=new URLSearchParams({url:data.url,sheet:data.sheet,range}).toString();
   return fallback.href;
@@ -1439,7 +1437,8 @@ const drafts=offlineDashboard?offlineDashboard.draftStorage:sessionStorage;
 function draftKey(i){return data.url+'|'+i.company+'|'+i.row;}
 function closeForm(i){
   const direct=data.writer.connected;
-  return '<section class="closure"><h2>Завершить общение</h2><p>У всех контактов стоит «игнор». Причина сохранится в O'+i.row+' в первой строке компании.</p><label for="reason">Причина прекращения общения</label><textarea id="reason" rows="2" maxlength="1000" placeholder="Почему вы заканчиваете этот диалог?">'+esc(drafts.getItem(draftKey(i))||'')+'</textarea><div class="actions">'+(direct?'<button id="save-reason" class="primary">Записать в O'+i.row+'</button>':'<button data-source class="primary">Подключить запись</button>')+'<button id="copy-reason" class="button">Скопировать запись</button>'+link('Открыть O'+i.row,cellLink('O'+i.row))+'</div><small>При ручном переносе добавьте скопированный текст с новой строки в ячейку и обновите дашборд.</small><p id="close-message" role="status"></p></section>';
+  const target=cellLink('O'+i.row);
+  return '<section class="closure"><h2>Завершить общение</h2><p>У всех контактов стоит «игнор». Причина сохранится в O'+i.row+' в первой строке компании.</p><label for="reason">Причина прекращения общения</label><textarea id="reason" rows="2" maxlength="1000" placeholder="Почему вы заканчиваете этот диалог?">'+esc(drafts.getItem(draftKey(i))||'')+'</textarea><div class="actions">'+(direct?'<button id="save-reason" class="primary">Записать в O'+i.row+'</button>':'<button data-source class="primary">Подключить запись</button>')+'<button id="copy-reason" class="button">Скопировать запись</button>'+(target?link('Открыть O'+i.row,target):link('Открыть таблицу',data.url))+'</div><small>При ручном переносе добавьте скопированный текст с новой строки в ячейку и обновите дашборд.</small><p id="close-message" role="status"></p></section>';
 }
 async function submitReason(copy){
   if(busy)return;
