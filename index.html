@@ -3,7 +3,7 @@
 <head>
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOycg8nnD2ZyejDoykBN1RzhTJw1RYfq42ro8H8A6gw=' 'sha256-YlewTYwgzVrVKntQutDC7OBed4V14CeMzJ45k4aFF98=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-KKuRNXaEsTrFa8QbT7zjcvxL7GwnjDfYlPZrGPzgaus=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oOycg8nnD2ZyejDoykBN1RzhTJw1RYfq42ro8H8A6gw=' 'sha256-YlewTYwgzVrVKntQutDC7OBed4V14CeMzJ45k4aFF98=' 'sha256-ZCa6x7dJgfqEXsgEDsG2N2eHbubRYTdyGPTa3Vwpbd8=' 'sha256-gyLnxwHi4ChraQ9hf5vJYKMQ6C00g2zR37MSij7grf8=' 'sha256-pnxUFTbmQUTMwz6Tezp/oimd1wsJCgKJAVBPbm85f2g=' 'sha256-ZCeBUbI9j0hw31zjadl9HoO4R5rx1/rDEiaDBUHr8U8=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -1301,7 +1301,15 @@ const loadingMessages=[
   'Сверяем даты собеседований…',
   'Считаем деньги за офферы…'
 ];
+const loadingMessageIndexKey='trajectory:loading-message-index';
+let nextLoadingMessageIndex=0;
 let loadingMessageTimer;
+try{
+  const savedIndex=Number(localStorage.getItem(loadingMessageIndexKey));
+  if(Number.isInteger(savedIndex)&&savedIndex>=0&&savedIndex<loadingMessages.length){
+    nextLoadingMessageIndex=savedIndex;
+  }
+}catch{ /* The sequence still works in memory. */ }
 function setSourceLoading(on){
   const dialog=$('#source-loading');
   if(!on){
@@ -1310,9 +1318,13 @@ function setSourceLoading(on){
     return;
   }
   const message=$('#source-loading-message');
-  let index=0;
+  let index=nextLoadingMessageIndex;
   message.textContent=loadingMessages[index];
   dialog.showModal();
+  nextLoadingMessageIndex=(index+1)%loadingMessages.length;
+  try{
+    localStorage.setItem(loadingMessageIndexKey,String(nextLoadingMessageIndex));
+  }catch{ /* The sequence still works in memory. */ }
   loadingMessageTimer=setInterval(()=>{
     index=(index+1)%loadingMessages.length;
     message.textContent=loadingMessages[index];
