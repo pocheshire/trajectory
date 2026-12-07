@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="6003b63c436a2ee5320ae2678bf02871c2a29a8ae6fb4411e27a7df7eba0f7c4">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JZM2FzN8R2hwHK8jR8zrhu38pz+qPUSnPO9+mTmwV0A=' 'sha256-D3MpkGogJjADbG5cBoi6tqxBnLS//Yr1Pmol6PXsZQI=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-G71b+1sgfH3qlfSuhS3LQo73nrq0+aGQUXBwXFV6/P4=' 'sha256-HZ+SvLkZSOEmR+j7bbgmJrxaXfz4FxzQfipNg9KLmFM=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-G71b+1sgfH3qlfSuhS3LQo73nrq0+aGQUXBwXFV6/P4=' 'sha256-x68IXOTlK57mwCDrmgnTYfsDrxeL2yb1Ql0Ud13r4Gc=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -403,10 +403,11 @@ aside {gap: 8px 24px}
     проверяет право редактора и читает первый лист. Она использует компании, отклики, контакты, даты,
     статусы и заметки для отображения карточек и расчёта показателей.</p>
     <p>Сайт отправляет изменения напрямую в Google Sheets после нажатия кнопки сохранения.
-    Браузер может сохранить снимок таблицы, отсрочки действий и зашифрованный токен доступа на время сеанса вкладки.
-    После перезагрузки вкладки токен действует до срока, установленного Google. Ключ шифрования хранится в браузере.
-    Кнопки «Завершить сеанс записи» и «Очистить данные» удаляют их из хранилища вкладки.
-    Черновики хранятся в памяти открытой страницы.
+    Браузер может сохранить снимок закрытой таблицы и историю наблюдений в локальной базе данных.
+    Зашифрованный токен доступа и ключ шифрования также хранятся в браузере. Токен действует до срока, установленного Google.
+    После этого снимок остаётся доступен, а для обновления данных нужен повторный вход.
+    Кнопки «Отключить Google» и «Очистить данные» удаляют локальный снимок, историю и токен.
+    Отсрочки закрытой таблицы хранятся в сеансе вкладки, черновики — в памяти открытой страницы.
     Данные обрабатываются в браузере.
     «Траектория» не передаёт содержимое таблиц на сервер приложения и не использует его для рекламы.</p>
     <p>При просмотре открытой таблицы по ссылке или импорте XLSX браузер может сохранить снимок
@@ -448,7 +449,7 @@ aside {gap: 8px 24px}
   <h3>Запись в Google Таблицы</h3>
   <p id="writer-status"></p>
   <button type="button" id="oauth" class="primary" hidden>Войти через Google</button>
-  <button type="button" id="oauth-disconnect" class="button" hidden>Завершить сеанс записи</button>
+  <button type="button" id="oauth-disconnect" class="button" hidden>Отключить Google</button>
   <p id="oauth-message" role="status"></p>
 </section></dialog>
 <dialog id="source-loading" aria-labelledby="source-loading-title">
@@ -535,7 +536,7 @@ self.addEventListener('message', async event => {
   const scope = 'https://www.googleapis.com/auth/drive.file';
   const sessionKey = 'trajectory:google-access';
   const sheetsUrl = 'https://sheets.googleapis.com/v4/spreadsheets/';
-  const missingSession = 'Подключите Google заново в разделе «Источник данных».';
+  const missingSession = 'Восстановите доступ Google к сохранённой таблице.';
   const gridFields = 'sheets(properties(index,title,sheetId),merges,' +
     'data(startRow,startColumn,rowData(values(formattedValue,effectiveValue,userEnteredValue,hyperlink,textFormatRuns,' +
     'dataValidation(condition(type,values),strict)))))';
@@ -544,38 +545,85 @@ self.addEventListener('message', async event => {
   let libraries;
   let ready = false;
 
-  async function wrappingKey(create) {
-    const candidate = create && await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, false,
-                                                               ['encrypt', 'decrypt']);
+  function accessStorage(storeName, mode, key, update) {
     return new Promise((resolve, reject) => {
-      const open = indexedDB.open('trajectory-google-access', 1);
-      open.onupgradeneeded = () => open.result.createObjectStore('keys');
+      const open = indexedDB.open('trajectory-google-access', 2);
+      open.onupgradeneeded = event => {
+        if (event.oldVersion === 0) open.result.createObjectStore('keys');
+        open.result.createObjectStore('private-data');
+      };
       open.onblocked = () => reject(new Error('Google key storage is blocked'));
       open.onerror = () => reject(open.error);
       open.onsuccess = () => {
         const db = open.result;
-        const transaction = db.transaction('keys', create ? 'readwrite' : 'readonly');
-        const store = transaction.objectStore('keys');
-        const read = store.get('tab-session');
-        let key;
+        const transaction = db.transaction(storeName, mode);
+        const store = transaction.objectStore(storeName);
+        const read = store.get(key);
+        let value;
         read.onsuccess = () => {
-          key = read.result || candidate;
-          if (!read.result && candidate) store.add(candidate, 'tab-session');
+          value = read.result;
+          if (!update) return;
+          const next = update(value);
+          if (next === value) return;
+          if (next === undefined) store.delete(key);
+          else store.put(next, key);
+          value = next;
         };
-        transaction.oncomplete = () => { db.close(); resolve(key); };
+        transaction.oncomplete = () => { db.close(); resolve(value); };
         transaction.onabort = () => { db.close(); reject(transaction.error); };
       };
     });
   }
 
-  function forgetSession() {
+  async function wrappingKey(create) {
+    const candidate = create && await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, false,
+                                                               ['encrypt', 'decrypt']);
+    return accessStorage('keys', create ? 'readwrite' : 'readonly', 'tab-session',
+                         create ? key => key ?? candidate : undefined);
+  }
+
+  function privateSnapshot(update) {
+    return accessStorage('private-data', update ? 'readwrite' : 'readonly', 'workbook', update);
+  }
+
+  function forgetSession(expected) {
+    for (const storageName of ['localStorage', 'sessionStorage']) {
+      try {
+        const storage = globalThis[storageName];
+        if (expected === undefined || storage.getItem(sessionKey) === expected) storage.removeItem(sessionKey);
+      } catch { /* Browser storage is disabled. */ }
+    }
+  }
+
+  function readSession() {
+    try {
+      const shared = localStorage.getItem(sessionKey);
+      if (shared) return shared;
+    } catch { /* Check tab storage for a legacy session. */ }
+    try { return sessionStorage.getItem(sessionKey); } catch { return null; }
+  }
+
+  function storeSession(value) {
+    try {
+      localStorage.setItem(sessionKey, value);
+    } catch {
+      sessionStorage.setItem(sessionKey, value);
+      return;
+    }
     try { sessionStorage.removeItem(sessionKey); } catch { /* Tab storage is disabled. */ }
   }
 
   function activate(current) {
     clearTimeout(expirationTimer);
     session = current;
-    expirationTimer = setTimeout(disconnect, current.expires - Date.now());
+    expirationTimer = setTimeout(() => invalidate(current), current.expires - Date.now());
+  }
+
+  function invalidate(current) {
+    if (session !== current) return;
+    clearTimeout(expirationTimer);
+    session = undefined;
+    if (current.record) forgetSession(current.record);
   }
 
   function sessionMetadata(id, expires) {
@@ -600,33 +648,36 @@ self.addEventListener('message', async event => {
       const encrypted = await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: sessionMetadata(id, expires)},
                                                     key, new TextEncoder().encode(token));
       if (session === current && expires > Date.now()) {
-        sessionStorage.setItem(sessionKey, JSON.stringify({id, expires, iv: encodeBytes(iv), data: encodeBytes(encrypted)}));
+        const record = JSON.stringify({id, expires, iv: encodeBytes(iv), data: encodeBytes(encrypted)});
+        storeSession(record);
+        current.record = record;
       }
     } catch { /* The active connection can still be used until the page closes. */ }
   }
 
   async function resume(id) {
-    if (!configured || session) return;
-    let stored;
+    if (!configured || !id) return;
+    if (connected(id)) return;
+    const stored = readSession();
+    if (!stored) return;
+    const previous = session;
     try {
-      stored = sessionStorage.getItem(sessionKey);
-      if (!stored) return;
       const {id: storedId, expires, iv, data} = JSON.parse(stored);
-      if (!id || id !== storedId || !Number.isFinite(expires) || expires <= Date.now()) {
-        forgetSession();
+      if (id !== storedId) return;
+      if (!Number.isFinite(expires) || expires <= Date.now()) {
+        forgetSession(stored);
         return;
       }
       const key = await wrappingKey(false);
       const decrypted = await crypto.subtle.decrypt({name: 'AES-GCM', iv: decodeBytes(iv),
         additionalData: sessionMetadata(id, expires)}, key, decodeBytes(data));
-      if (!session && sessionStorage.getItem(sessionKey) === stored) {
-        if (expires > Date.now()) activate({id, expires, token: new TextDecoder().decode(decrypted)});
-        else forgetSession();
+      if (session === previous && readSession() === stored) {
+        if (expires <= Date.now()) { forgetSession(stored); return; }
+        activate({id, expires, token: new TextDecoder().decode(decrypted), record: stored});
+        try { storeSession(stored); } catch { /* The restored token is active in this tab. */ }
       }
     } catch {
-      try {
-        if (sessionStorage.getItem(sessionKey) === stored) forgetSession();
-      } catch { /* Tab storage is disabled. */ }
+      forgetSession(stored);
     }
   }
 
@@ -661,7 +712,7 @@ self.addEventListener('message', async event => {
     return libraries;
   }
 
-  function authorize(clientId) {
+  function authorize(clientId, prompt) {
     return new Promise((resolve, reject) => {
       const cancelled = new Error('Вход в Google отменён или окно заблокировано браузером.');
       const client = google.accounts.oauth2.initTokenClient({
@@ -680,7 +731,7 @@ self.addEventListener('message', async event => {
         },
         error_callback: () => reject(cancelled)
       });
-      client.requestAccessToken({prompt: 'select_account'});
+      client.requestAccessToken({prompt});
     });
   }
 
@@ -726,7 +777,7 @@ self.addEventListener('message', async event => {
       throw new Error('Не удалось связаться с Google. Повторите попытку.');
     }
     if (response.status === 401) {
-      if (session === current) disconnect();
+      invalidate(current);
       throw new Error(missingSession);
     }
     if (response.status === 403 || response.status === 404) {
@@ -736,22 +787,23 @@ self.addEventListener('message', async event => {
     return response.json();
   }
 
-  async function connect() {
-    const current = await authorize(credentials.clientId);
-    const id = await chooseFile(credentials, current.token);
+  async function connect(id, selectAccount = false) {
+    const current = await authorize(credentials.clientId, id && !selectAccount ? '' : 'select_account');
+    id ??= await chooseFile(credentials, current.token);
     const access = await googleRequest(
       'https://www.googleapis.com/drive/v3/files/' + id + '?fields=capabilities(canEdit)&supportsAllDrives=true', current);
     if (access.capabilities?.canEdit !== true) {
       throw new Error('Выберите таблицу, которую этот аккаунт может редактировать.');
     }
     if (current.expires <= Date.now()) throw new Error(missingSession);
-    forgetSession();
     activate({...current, id});
     return 'https://docs.google.com/spreadsheets/d/' + id + '/edit';
   }
 
   function connected(id) {
-    if (session && session.expires <= Date.now()) disconnect();
+    if (session && (session.expires <= Date.now() || (session.record && session.record !== readSession()))) {
+      invalidate(session);
+    }
     return Boolean(id && session?.id === id);
   }
 
@@ -782,7 +834,8 @@ self.addEventListener('message', async event => {
   }
 
   globalThis.trajectoryGoogle = {
-    available, configured, prepare, isReady: () => ready, connect, connected, remember, resume, disconnect, request, grid
+    available, configured, prepare, isReady: () => ready, connect, connected, remember, resume, disconnect, request, grid,
+    privateSnapshot
   };
 })();
 </script>
@@ -856,7 +909,8 @@ self.addEventListener('message', async event => {
   const initialReport = initial?.report;
   let latest = initial?.reportVersion === reportVersion && initialReport?.url === initial.raw.url &&
     Array.isArray(initialReport?.items) ? withWriter(initialReport) : undefined;
-  let sessionRestore;
+  let restoringSnapshot;
+  let hasPersistentPrivateSnapshot = false;
   let worker;
   let startingEngine;
   let releaseEngine;
@@ -1021,39 +1075,46 @@ self.addEventListener('message', async event => {
   }
 
   async function loadGoogle(source, day) {
+    await restoreSnapshot();
     const id = googleSheetId(source);
     if (!id) throw new Error('Вставьте ссылку на Google Таблицу с адресом docs.google.com.');
     if (navigator.onLine === false) throw new Error(webRuntime ? 'Для загрузки по ссылке нужен интернет.' :
       'Для загрузки по ссылке нужен интернет. Можно выбрать XLSX.');
     const url = 'https://docs.google.com/spreadsheets/d/' + id + '/edit';
+    if (saved.raw?.authenticated && saved.raw.url === url) await google.resume(id);
     if (google.connected(id)) return loadSheets(id, url, day);
     if (saved.raw?.url === url && saved.raw.authenticated) {
-      throw new Error('Для обновления этой таблицы подключите Google в разделе «Источник данных».');
+      throw new Error('Восстановите доступ Google к сохранённой таблице.');
     }
     const [table] = await Promise.all([readGoogleTable(id), engine()]);
     return save(await calculate({google: {url, table}, day, stamp: localTimestamp(new Date()),
-                                 history: saved.history}), day);
+                                 history: saved.history}));
   }
 
-  async function loadSheets(id, url, day) {
+  async function loadSheets(id, url, day, selecting = false) {
     const [grid] = await Promise.all([google.grid(id), engine()]);
-    return saveSheets(grid, url, day);
+    return saveSheets(grid, url, day, selecting);
   }
 
-  async function saveSheets(grid, url, day) {
+  async function saveSheets(grid, url, day, selecting = false) {
+    const stored = await readPrivateSnapshot();
+    const history = stored?.raw.url === url ? mergeHistory(stored.history, saved.history) : saved.history;
     return save(await calculate({sheets: {url, grid}, day, stamp: localTimestamp(new Date()),
-                                 history: saved.history}), day);
+                                 history}), history, selecting);
   }
 
   async function connectGoogle(url, day) {
-    try {
-      const result = await loadGoogle(url, day);
-      if (result.persisted) await google.remember(googleSheetId(url));
-      return result;
-    } catch (error) {
-      google.disconnect();
-      throw error;
-    }
+    await restoreSnapshot();
+    const id = googleSheetId(url);
+    const selecting = !saved.raw?.authenticated || saved.raw.url !== url;
+    if (!selecting) await google.remember(id);
+    const result = await loadSheets(id, url, day, true);
+    if (selecting) await google.remember(id);
+    return result;
+  }
+
+  function authorizeGoogle(selectAccount) {
+    return google.connect(saved.raw?.authenticated ? googleSheetId(saved.raw.url) : undefined, selectAccount);
   }
 
   function writeSource(body) {
@@ -1122,80 +1183,154 @@ self.addEventListener('message', async event => {
   }
 
   async function load(file, day) {
+    await restoreSnapshot();
     if (!/\.xlsx$/i.test(file.name)) throw new Error('Выберите файл Excel с расширением .xlsx.');
     if (file.size > 12 * 1024 * 1024) throw new Error('Размер файла превышает 12 МБ.');
     const [bytes] = await Promise.all([file.arrayBuffer(), engine()]);
     const result = await calculate({filename: file.name, day, stamp: localTimestamp(new Date()),
                                     history: saved.history}, bytes);
-    return save(result, day);
+    return save(result);
   }
 
   function forgetPrivateSnapshot() {
     try { sessionStorage.removeItem(privateCacheKey); } catch { /* Tab storage is disabled. */ }
   }
 
-  function disconnectGoogle() {
+  async function disconnectGoogle() {
+    await restoreSnapshot();
+    if (google.configured) {
+      try { await google.privateSnapshot(() => undefined); }
+      catch (error) { if (hasPersistentPrivateSnapshot) throw error; }
+    }
     google.disconnect();
     forgetPrivateSnapshot();
     deferredActions.clear();
     persistPrivateDeferrals();
+    if (saved.raw?.authenticated) {
+      saved = {raw: null, history: []};
+      latest = undefined;
+      drafts.clear();
+    }
+    hasPersistentPrivateSnapshot = false;
   }
 
-  function writeSnapshot(privateSource, payload) {
-    if (!privateSource) return storage.setItem(cacheKey, payload);
+  async function readPrivateSnapshot() {
+    if (!google.configured) return null;
     try {
-      sessionStorage.setItem(privateCacheKey, payload);
-      return true;
-    } catch { return false; }
+      const snapshot = await google.privateSnapshot();
+      hasPersistentPrivateSnapshot = Boolean(snapshot);
+      return snapshot;
+    } catch { return null; }
   }
 
-  function persistSnapshot(report) {
-    const privateSource = Boolean(saved.raw.authenticated);
-    const history = privateSource ? saved.history : saved.history.filter(snapshot => !snapshot.private);
-    const snapshot = {raw: saved.raw, history};
-    // Keep the original data when the extra rendered report would exceed browser storage limits.
-    const stored = writeSnapshot(privateSource, JSON.stringify({...snapshot, reportVersion, report})) ||
-      writeSnapshot(privateSource, JSON.stringify(snapshot));
+  function restoreSnapshot() {
+    restoringSnapshot ??= (async () => {
+      let stored = await readPrivateSnapshot();
+      if (initial?.raw.authenticated && (!stored || stored.raw.url === initial.raw.url)) {
+        try {
+          stored = await google.privateSnapshot(current => {
+            if (current && current.raw.url !== initial.raw.url) return current;
+            const newest = current?.raw.synced >= initial.raw.synced ? current : initial;
+            return {...newest, history: mergeHistory(current?.history ?? [], initial.history)};
+          });
+          forgetPrivateSnapshot();
+        } catch { /* The legacy snapshot remains available in this tab. */ }
+      }
+      if (!stored) return;
+      hasPersistentPrivateSnapshot = true;
+      saved = {raw: stored.raw, history: stored.history};
+      latest = stored.reportVersion === reportVersion && stored.report?.url === stored.raw.url &&
+        Array.isArray(stored.report.items) ? withWriter(stored.report) : undefined;
+    })();
+    return restoringSnapshot;
+  }
+
+  function mergeHistory(...histories) {
+    const entries = histories.flat().sort((a, b) => a.stamp.localeCompare(b.stamp));
+    const days = new Map();
+    return entries.flatMap(item => {
+      const key = JSON.stringify([item.url, item.stamp.slice(0, 10)]);
+      const day = days.get(key) ?? [];
+      const hasSnapshot = day.some(earlier => !earlier.metricOnly);
+      if (hasSnapshot && day.some(earlier => earlier.metricSource === item.metricSource && earlier.totals)) return [];
+      if (hasSnapshot && !item.totals) return [];
+      const entry = {...item, metricOnly: hasSnapshot};
+      day.push(entry);
+      days.set(key, day);
+      return [entry];
+    }).slice(-30);
+  }
+
+  async function persistSnapshot(report, selecting = false) {
+    const {raw, history} = saved;
+    if (raw.authenticated) {
+      const snapshot = {raw, history: history.filter(item => item.url === raw.url), reportVersion, report};
+      try {
+        const stored = await google.privateSnapshot(current => {
+          if (!selecting && current?.raw.url !== raw.url) return current;
+          if (current?.raw.url !== raw.url) return snapshot;
+          const newest = current.raw.synced > raw.synced ? current : snapshot;
+          return {...newest, history: mergeHistory(current.history, snapshot.history)};
+        });
+        if (stored?.raw.url !== raw.url) return false;
+        hasPersistentPrivateSnapshot = true;
+        forgetPrivateSnapshot();
+        if (saved.raw === raw) saved.history = stored.history;
+        return true;
+      } catch {
+        try { sessionStorage.setItem(privateCacheKey, JSON.stringify(snapshot)); } catch { /* The snapshot is in memory. */ }
+        return false;
+      }
+    }
+    const snapshot = {raw, history: history.filter(item => !item.private)};
+    const stored = storage.setItem(cacheKey, JSON.stringify({...snapshot, reportVersion, report})) ||
+      storage.setItem(cacheKey, JSON.stringify(snapshot));
     if (!stored) {
-      if (privateSource) forgetPrivateSnapshot();
-      else storage.removeItem(cacheKey);
+      storage.removeItem(cacheKey);
     }
     return stored;
   }
 
-  function save(result, day) {
-    if (saved.raw?.url !== result.raw.url && !google.connected(googleSheetId(result.raw.url))) google.disconnect();
-    const sameDay = saved.history.filter(item => item.url === result.snapshot.url && item.stamp.slice(0, 10) === day);
+  async function save(result, history = saved.history, selecting = false) {
+    const previous = saved.raw;
+    if (!result.raw.authenticated && previous?.authenticated) {
+      google.disconnect();
+      await google.privateSnapshot(current => current?.raw.url === previous.url ? undefined : current).catch(() => {});
+    }
+    const observedDay = result.snapshot.stamp.slice(0, 10);
+    const sameDay = history.filter(item => item.url === result.snapshot.url && item.stamp.slice(0, 10) === observedDay);
     const hasSnapshot = sameDay.some(item => !item.metricOnly);
     const hasTotals = sameDay.some(item => item.metricSource === result.snapshot.metricSource && item.totals);
     if (!hasSnapshot || !hasTotals) {
-      saved.history = [...saved.history, {...result.snapshot, metricOnly: hasSnapshot,
+      history = [...history, {...result.snapshot, metricOnly: hasSnapshot,
         private: result.raw.authenticated}].slice(-30);
     }
-    saved.raw = result.raw;
+    saved = {raw: result.raw, history};
     if (saved.raw.authenticated) storage.removeItem(cacheKey);
     else forgetPrivateSnapshot();
-    latest = withWriter(result.report);
-    return {data: latest, persisted: persistSnapshot(result.report)};
+    const data = latest = withWriter(result.report);
+    return {data, persisted: await persistSnapshot(result.report, selecting)};
+  }
+
+  async function restoreGoogle() {
+    await restoreSnapshot();
+    if (saved.raw?.authenticated) await google.resume(googleSheetId(saved.raw.url));
   }
 
   async function state(day) {
-    sessionRestore ??= google.resume(saved.raw?.authenticated ? googleSheetId(saved.raw.url) : null);
-    await sessionRestore;
+    await restoreGoogle();
     if (!saved.raw) return {data: null};
     if (latest?.today !== day) {
       const raw = saved.raw;
       const result = await calculate({raw, day, history: saved.history});
       if (saved.raw !== raw) return {data: latest ?? null};
       latest = withWriter(result.report);
-      const stored = readSnapshot(Boolean(raw.authenticated));
-      if (stored && stored.raw.synced === raw.synced && stored.raw.url === raw.url) persistSnapshot(result.report);
     }
     return {data: latest};
   }
 
-  function clear() {
-    disconnectGoogle();
+  async function clear() {
+    await disconnectGoogle();
     saved = {raw: null, history: []};
     latest = undefined;
     storage.removeItem(cacheKey);
@@ -1221,8 +1356,8 @@ self.addEventListener('message', async event => {
   }
 
   globalThis.trajectoryOffline = {
-    load, loadGoogle, connectGoogle, disconnectGoogle, closeReason, editApplication, appendApplication, quality,
-    prepare, prepareLink, state, clear, storage, draftStorage, privateDeferrals
+    load, loadGoogle, authorizeGoogle, connectGoogle, disconnectGoogle, closeReason, editApplication, appendApplication, quality,
+    prepare, prepareLink, state, restoreGoogle, clear, storage, draftStorage, privateDeferrals
   };
 })();
 </script>
@@ -1865,7 +2000,7 @@ function setBusy(on){
   refreshButtonLabel();
 }
 function refreshButtonLabel(){
-  $('#refresh').innerHTML=icon('refresh')+(busy?'Загрузка…':needsGoogleSignIn()?'Подключить Google':
+  $('#refresh').innerHTML=icon('refresh')+(busy?'Загрузка…':needsGoogleSignIn()?'Восстановить доступ':
     offlineDashboard&&!usingGoogleLink()?'Открыть XLSX':'Обновить');
 }
 function needsGoogleSignIn(){
@@ -2440,10 +2575,12 @@ function webWriterSettings(){
   const connected=data?.writer.connected;
   const configured=webGoogle.configured;
   $('#writer-status').textContent=connected?'Google подключён к текущей таблице.':configured
-    ?'Выберите аккаунт Google и таблицу. Браузер может сохранить подключение в этой вкладке до истечения доступа.'
+    ?data?.writer.authenticated?'Таблица и история сохранены. Войдите в Google, чтобы снова обновлять данные.'
+      :'Выберите аккаунт Google и таблицу.'
     :'Вход через Google пока недоступен. Для сайта ещё не настроено подключение.';
   $('#oauth').hidden=!configured||Boolean(connected);
-  $('#oauth-disconnect').hidden=!connected;
+  $('#oauth').textContent=needsGoogleSignIn()?'Восстановить доступ':'Войти через Google';
+  $('#oauth-disconnect').hidden=!data?.writer.authenticated;
   $('#oauth-message').textContent='';
   if(configured&&!connected&&!webGoogle.isReady())prepareWebLogin();
 }
@@ -2455,24 +2592,24 @@ async function prepareWebLogin(){
   out.textContent='';
   try{
     await webGoogle.prepare();
-    button.textContent='Войти через Google';
+    button.textContent=needsGoogleSignIn()?'Восстановить доступ':'Войти через Google';
   }catch(error){
     button.textContent='Повторить загрузку';
     out.textContent=error.message;
   }finally{button.disabled=false;}
 }
-async function oauthWeb(){
+async function oauthWeb(selectAccount=false){
   const button=$('#oauth');
   if(busy||button.disabled)return;
   if(!webGoogle.configured)return;
   if(!webGoogle.isReady())return prepareWebLogin();
   offlineDashboard.prepare();
-  const login=webGoogle.connect();
-  $('#settings').close();
+  const login=offlineDashboard.authorizeGoogle(selectAccount);
+  if($('#settings').open)$('#settings').close();
   await loadOffline(url=>offlineDashboard.connectGoogle(url,calendarDay()),login);
 }
 async function oauth(){
-  if(offlineDashboard)return oauthWeb();
+  if(offlineDashboard)return oauthWeb(true);
   const out=$('#oauth-message'),button=$('#oauth');button.disabled=true;
   try{
     const file=$('#oauth-file').files[0];
@@ -2480,6 +2617,19 @@ async function oauth(){
     const resp=await fetch('/api/oauth/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client,route:location.hash})});
     const body=await resp.json();if(!resp.ok)throw Error(body.error);location.assign(body.url);
   }catch(e){out.textContent=e.message;}finally{button.disabled=false;}
+}
+async function forgetOfflineSource(clearAll){
+  if(busy)return;
+  setBusy(true);
+  try{
+    if(clearAll)await offlineDashboard.clear();
+    else await offlineDashboard.disconnectGoogle();
+    NewApplication.resetDraft();data=undefined;sourceUrl='';
+    navigate('overview');route();render();setNotice('');
+    if($('#settings').open)$('#settings').close();
+  }catch{
+    setNotice('Не удалось удалить сохранённые данные. Повторите попытку.');
+  }finally{setBusy(false);}
 }
 document.addEventListener('click',e=>{
   if(view==='applications' && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
@@ -2502,23 +2652,20 @@ document.addEventListener('click',e=>{
   else if(b.hasAttribute('data-go'))navigate(b.dataset.go);
   else if(b.hasAttribute('data-edit-application'))openApplicationEditor(Number(b.dataset.editApplication),Number(b.dataset.editRow),b.dataset.editField);
   else if(b.id==='oauth')oauth();
-  else if(b.id==='oauth-disconnect'){
-    offlineDashboard.disconnectGoogle();webWriterSettings();render();
-  }
+  else if(b.id==='oauth-disconnect')forgetOfflineSource(false);
   else if(b.id==='save-reason'||b.id==='copy-reason')submitReason(b.id==='copy-reason');
   else if(b.hasAttribute('data-close'))b.closest('dialog').close();
   else if(b.hasAttribute('data-import-xlsx')&&!busy)chooseOfflineFile();
   else if(b.id==='source'||b.hasAttribute('data-source'))sourceDialog();
   else if(b.id==='refresh'&&sourceUrl){
     if(!offlineDashboard)sync(sourceUrl);
-    else if(needsGoogleSignIn())sourceDialog();
+    else if(needsGoogleSignIn()){
+      if(webGoogle.isReady())oauthWeb();else sourceDialog();
+    }
     else if(usingGoogleLink())loadOffline(()=>offlineDashboard.loadGoogle(sourceUrl,calendarDay()));
     else if(!busy)chooseOfflineFile();
   }
-  else if(b.id==='offline-clear'&&!busy){
-    offlineDashboard.clear(); NewApplication.resetDraft(); data=undefined; sourceUrl='';
-    navigate('overview');route();render();setNotice('');
-  }
+  else if(b.id==='offline-clear')forgetOfflineSource(true);
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='edit-contact')renderEditProgress();
@@ -2564,14 +2711,56 @@ if(webGoogle?.available)$('#write-settings').hidden=false;
 $('#source').setAttribute('aria-label','Источник данных');
 $('#source-loading').addEventListener('cancel',event=>event.preventDefault());
 document.querySelectorAll('dialog:not(#source-loading)').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d||d.id==='application-editor'&&busy)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}));
+
+const googleSignInNotice='Показана последняя копия таблицы. Восстановите доступ Google, чтобы обновить данные.';
+let lastAutoSync;
+let checkingGoogle;
+function checkGoogleOnReturn(){
+  if(checkingGoogle||busy||!usingGoogleLink()||document.hidden)return;
+  checkingGoogle=syncGoogleOnReturn().finally(()=>{checkingGoogle=undefined;});
+}
+async function syncGoogleOnReturn(){
+  const previous=data;
+  const url=previous.url;
+  await offlineDashboard.restoreGoogle();
+  if(busy||data!==previous||document.hidden)return;
+  refreshButtonLabel();
+  if(needsGoogleSignIn()){
+    if(!$('#notice').textContent)setNotice(googleSignInNotice);
+    if(!webGoogle.isReady())webGoogle.prepare().catch(()=>{});
+    return;
+  }
+  if($('#notice span')?.textContent===googleSignInNotice)setNotice('');
+  const day=calendarDay();
+  if(previous.synced.slice(0,10)===day||navigator.onLine===false||view==='newApplication'||crmDrag||
+     document.querySelector('dialog[open], :focus:is(input, textarea, select, [contenteditable])'))return;
+  if(lastAutoSync?.url===url&&lastAutoSync.day===day&&Date.now()-lastAutoSync.time<60000)return;
+  lastAutoSync={url,day,time:Date.now()};
+  setBusy(true);
+  try{
+    const result=await offlineDashboard.loadGoogle(url,day);
+    data=result.data;
+    render();
+    setNotice(result.persisted?'':'Браузер не смог сохранить обновлённый снимок таблицы.');
+  }catch(error){
+    setNotice(needsGoogleSignIn()?googleSignInNotice:error.message+' Показана сохранённая копия.');
+  }finally{setBusy(false);}
+}
+
 (async()=>{
   if(offlineDashboard){render();openWebDocument();}
   try{
     const state=await dashboardState();
     if(offlineDashboard && (busy||data))return;
     data=state.data;sourceUrl=data?.url || state.sourceUrl || '';render();
-    if(needsGoogleSignIn())setNotice('Показана последняя копия таблицы. Для обновления и записи войдите через Google.');
-    if(offlineDashboard)openWebDocument();
+    if(offlineDashboard){
+      openWebDocument();
+      checkGoogleOnReturn();
+      document.addEventListener('visibilitychange',checkGoogleOnReturn);
+      window.addEventListener('pageshow',checkGoogleOnReturn);
+      window.addEventListener('online',()=>{lastAutoSync=undefined;checkGoogleOnReturn();});
+      setInterval(checkGoogleOnReturn,60000);
+    }
     if(sourceUrl&&!offlineDashboard)await sync(sourceUrl);
   }catch(error){
     if(offlineDashboard && (busy||data))return;
