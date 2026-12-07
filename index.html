@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="6003b63c436a2ee5320ae2678bf02871c2a29a8ae6fb4411e27a7df7eba0f7c4">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-G71b+1sgfH3qlfSuhS3LQo73nrq0+aGQUXBwXFV6/P4=' 'sha256-x68IXOTlK57mwCDrmgnTYfsDrxeL2yb1Ql0Ud13r4Gc=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-G71b+1sgfH3qlfSuhS3LQo73nrq0+aGQUXBwXFV6/P4=' 'sha256-1zHmVBZO4kaKNglKosUUx66Qw5hF8iU+zmPFuP2aVX0=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -2713,13 +2713,17 @@ $('#source-loading').addEventListener('cancel',event=>event.preventDefault());
 document.querySelectorAll('dialog:not(#source-loading)').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d||d.id==='application-editor'&&busy)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}));
 
 const googleSignInNotice='Показана последняя копия таблицы. Восстановите доступ Google, чтобы обновить данные.';
+const googleRefreshAge=60*60*1000;
 let lastAutoSync;
 let checkingGoogle;
 function checkGoogleOnReturn(){
-  if(checkingGoogle||busy||!usingGoogleLink()||document.hidden)return;
-  checkingGoogle=syncGoogleOnReturn().finally(()=>{checkingGoogle=undefined;});
+  checkGoogle(true);
 }
-async function syncGoogleOnReturn(){
+function checkGoogle(refreshStaleSnapshot){
+  if(checkingGoogle||busy||!usingGoogleLink()||document.hidden)return;
+  checkingGoogle=syncGoogleIfNeeded(refreshStaleSnapshot).finally(()=>{checkingGoogle=undefined;});
+}
+async function syncGoogleIfNeeded(refreshStaleSnapshot){
   const previous=data;
   const url=previous.url;
   await offlineDashboard.restoreGoogle();
@@ -2732,10 +2736,12 @@ async function syncGoogleOnReturn(){
   }
   if($('#notice span')?.textContent===googleSignInNotice)setNotice('');
   const day=calendarDay();
-  if(previous.synced.slice(0,10)===day||navigator.onLine===false||view==='newApplication'||crmDrag||
+  const now=Date.now();
+  const stale=refreshStaleSnapshot&&now-Date.parse(previous.synced)>googleRefreshAge;
+  if((previous.synced.slice(0,10)===day&&!stale)||navigator.onLine===false||view==='newApplication'||crmDrag||
      document.querySelector('dialog[open], :focus:is(input, textarea, select, [contenteditable])'))return;
-  if(lastAutoSync?.url===url&&lastAutoSync.day===day&&Date.now()-lastAutoSync.time<60000)return;
-  lastAutoSync={url,day,time:Date.now()};
+  if(lastAutoSync?.url===url&&lastAutoSync.day===day&&now-lastAutoSync.time<60000)return;
+  lastAutoSync={url,day,time:now};
   setBusy(true);
   try{
     const result=await offlineDashboard.loadGoogle(url,day);
@@ -2759,7 +2765,7 @@ async function syncGoogleOnReturn(){
       document.addEventListener('visibilitychange',checkGoogleOnReturn);
       window.addEventListener('pageshow',checkGoogleOnReturn);
       window.addEventListener('online',()=>{lastAutoSync=undefined;checkGoogleOnReturn();});
-      setInterval(checkGoogleOnReturn,60000);
+      setInterval(()=>checkGoogle(false),60000);
     }
     if(sourceUrl&&!offlineDashboard)await sync(sourceUrl);
   }catch(error){
