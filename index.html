@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="2b734561b5c4be2446052ffafdfda3f87bb1e97b2cb98921bcb84a0853e54553">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-0+kjjSZO+lIG4ouhvHDMbEKTMV3qYx0rdhUJSZMxeAY=' 'sha256-Ow+TRugICB+J5jO796KsvlYSXaMVXHHCcj5ZLKZ5wOQ=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-0+kjjSZO+lIG4ouhvHDMbEKTMV3qYx0rdhUJSZMxeAY=' 'sha256-rTZ30/qqK3ivgumieB3FBo5SNVPw4VGQmoG7YdKrgi8=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -2070,6 +2070,7 @@ function setSourceLoading(on){
     if(dialog.open)dialog.close();
     return;
   }
+  if(dialog.open)return;
   const message=$('#source-loading-message');
   let index=nextLoadingMessageIndex;
   message.textContent=loadingMessages[index];
@@ -2830,6 +2831,7 @@ function checkGoogleOnReturn(){
 function checkGoogle(refreshStaleSnapshot){
   if(checkingGoogle||busy||!usingGoogleLink()||document.hidden)return;
   checkingGoogle=syncGoogleIfNeeded(refreshStaleSnapshot).finally(()=>{checkingGoogle=undefined;});
+  return checkingGoogle;
 }
 async function syncGoogleIfNeeded(refreshStaleSnapshot){
   const previous=data;
@@ -2847,7 +2849,7 @@ async function syncGoogleIfNeeded(refreshStaleSnapshot){
   const now=Date.now();
   const stale=refreshStaleSnapshot&&now-Date.parse(previous.synced)>googleRefreshAge;
   if((previous.synced.slice(0,10)===day&&!stale)||navigator.onLine===false||view==='newApplication'||crmDrag||
-     document.querySelector('dialog[open], :focus:is(input, textarea, select, [contenteditable])'))return;
+     document.querySelector('dialog[open]:not(#source-loading), :focus:is(input, textarea, select, [contenteditable])'))return;
   if(lastAutoSync?.url===url&&lastAutoSync.day===day&&now-lastAutoSync.time<60000)return;
   lastAutoSync={url,day,time:now};
   setBusy(true);
@@ -2862,24 +2864,25 @@ async function syncGoogleIfNeeded(refreshStaleSnapshot){
 }
 
 (async()=>{
-  if(offlineDashboard){render();openWebDocument();}
   try{
+    setSourceLoading(true);
     const state=await dashboardState();
     if(offlineDashboard && (busy||data))return;
     data=state.data;sourceUrl=data?.url || state.sourceUrl || '';render();
     if(offlineDashboard){
       openWebDocument();
-      checkGoogleOnReturn();
       document.addEventListener('visibilitychange',checkGoogleOnReturn);
       window.addEventListener('pageshow',checkGoogleOnReturn);
       window.addEventListener('online',()=>{lastAutoSync=undefined;checkGoogleOnReturn();});
       setInterval(()=>checkGoogle(false),60000);
+      await checkGoogle(true);
+    }else if(sourceUrl){
+      await sync(sourceUrl);
     }
-    if(sourceUrl&&!offlineDashboard)await sync(sourceUrl);
   }catch(error){
     if(offlineDashboard && (busy||data))return;
     render();setNotice(offlineDashboard?error.message:'Локальный сервер недоступен. Запустите приложение и обновите страницу.');
-  }
+  }finally{setSourceLoading(false);}
 })();
 </script>
 </body></html>
