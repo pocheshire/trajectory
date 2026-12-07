@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="2b734561b5c4be2446052ffafdfda3f87bb1e97b2cb98921bcb84a0853e54553">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-cA89K4j5QW+osDeARI1pPTYfWuKhNk9+tzRv/XG6Zg0=' 'sha256-rTZ30/qqK3ivgumieB3FBo5SNVPw4VGQmoG7YdKrgi8=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXSKzvgf889+7m6e9/TcpC1V8eBy2cDSw5VEqc7Utr4=' 'sha256-CNvQOToHjfXGcjdNkdcCXCahbU5d6u8PHGOQ5N3kcjg=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-d06JBh5YaqE1N2n2LOZcy5TIOyV4r/dSVldBxNcti5Q=' 'sha256-rTZ30/qqK3ivgumieB3FBo5SNVPw4VGQmoG7YdKrgi8=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -1796,8 +1796,9 @@ function conversionComparison(){
   const included=data.items.filter(item=>item.applied&&item.applied<=end);
   const before=conversionTotalsFor(included.filter(item=>item.applied<start));
   const after=conversionTotalsFor(included);
-  const throughRows=conversionRow('Всего откликов','applications',null,before,after)+stages.slice(2)
-    .map((label,index)=>conversionRow(label,metricKeys[index+2],'applications',before,after)).join('');
+  const throughRows=conversionRow('Всего откликов','applications',null,before,after)+
+    conversionRow('Контакты','contacts',null,before,after)+
+    stages.slice(2).map((label,index)=>conversionRow(label,metricKeys[index+2],'applications',before,after)).join('');
   const transitionRows=transitions.map(t=>conversionRow(t.label,t.to,t.from,before,after)).join('');
   return {
     status:'Конец периода включён. Этапы — по текущим отметкам у откликов с датой.',
