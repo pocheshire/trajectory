@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="df015434504f0e66d5e45f5b0866dd3cf92596ae5eda7d2aef0377fbd22022d4">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-bYU5YiyfBC7KGgHwALMWpZt9G3dmlSy0jmuXIiVFsU4=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-2hEtud45sc4X5oEAQygadxdvOqekChsjEW5/xF2E2h4=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-E7DYv0jgiiIB3VfmGWMY4DPa7QvsxjXSHMNesQQzosw=' 'sha256-+LFl6yb0KN75timS9oVAXXAmwxhuBasWOnr8+iCLeEw=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-bYU5YiyfBC7KGgHwALMWpZt9G3dmlSy0jmuXIiVFsU4=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-2hEtud45sc4X5oEAQygadxdvOqekChsjEW5/xF2E2h4=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-r4z35WoOv9VoP9snFvY+z6iP6HL/B06V5Kl7NayP7A0=' 'sha256-+LFl6yb0KN75timS9oVAXXAmwxhuBasWOnr8+iCLeEw=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -3154,10 +3154,34 @@ const easterEggs = (() => {
     '«Ладно. Могу вернуть коврик для мыши».'
   ];
   const surprises = {
-    refresh: ['✶', 'Заклинание обновления', 'Три раза произнесено. Почта делает вид, что не слышит.'],
-    queue: ['☕', 'Пинг принял смену', 'Перекличку провёл. Все молчат. Значит, все на связи.'],
-    period: ['⌛', 'Машина времени', 'Период сдвинули. Пятница у рекрутера всё ещё без даты.'],
-    quality: ['♢', 'Архив сомнительных сокровищ', 'Найдена «конкурентная зарплата». Сумма засекречена.']
+    refresh: ['✶', 'Заклинание обновления', [
+      'Три раза произнесено. Почта делает вид, что не слышит.',
+      'На третий раз сервер сам начал ждать ответа.',
+      'Почту проверили. Теперь подождём, пока почта проверит нас.',
+      'Кнопка «Обновить» просит записать эти три нажатия как опыт работы.',
+      'Три нажатия подряд. Почта приняла заявку на обратную связь.'
+    ]],
+    queue: ['☕', 'Пинг принял смену', [
+      'Перекличку провёл. Все молчат. Значит, все на связи.',
+      'Кот проверил список дел. Список дел проходит испытательный срок.',
+      'Пинг поставил кружку на самые срочные дела. Теперь они в работе.',
+      'Пинг сел поперёк очереди и назвал это распределением нагрузки.',
+      'Дежурный на месте. Лапы на клавиатуре, расписание под хвостом.'
+    ]],
+    period: ['⌛', 'Машина времени', [
+      'Период сдвинули. Пятница у рекрутера всё ещё без даты.',
+      'Период пересчитали. «На следующей неделе» пережило все версии календаря.',
+      'Нашёлся день, в который рекрутер обещал вернуться. Год уточняется.',
+      'Из будущего передают: собеседование начнётся, когда всем станет слышно.',
+      'Машина времени добралась до ответа. Там написано «вернусь чуть позже».'
+    ]],
+    quality: ['♢', 'Архив сомнительных сокровищ', [
+      'Найдена «конкурентная зарплата». Сумма засекречена.',
+      'В «гибком графике» нашли гибкое толкование слова «выходные».',
+      'Вакансия без названия, вилка без чисел. В остальном полный комплект.',
+      'Нашли «уютный офис». На вопрос про удалёнку офис уютно промолчал.',
+      'Обнаружен «широкий круг задач». Радиус пока не измерили.'
+    ]]
   };
   const shownOn = new Map();
   const checked = new Set();
@@ -3177,16 +3201,29 @@ const easterEggs = (() => {
 
   function reveal(kind) {
     const today = calendarDay();
-    if (shownOn.get(kind) === today) return;
-    shownOn.set(kind, today);
+    let last = shownOn.get(kind);
+    if (last?.day === today) return;
+
+    const key = `trajectory:easter:${kind}-day`;
     try {
-      const key = `trajectory:easter:${kind}-day`;
-      if (localStorage.getItem(key) === today) return;
-      localStorage.setItem(key, today);
+      const [day, reply] = (localStorage.getItem(key) || '').split(':');
+      if (day && (!last || day >= last.day)) last = {day, reply: Number(reply)};
+    } catch { /* Storage is optional. */ }
+    if (last?.day === today) {
+      shownOn.set(kind, last);
+      return;
+    }
+
+    const [mark, title, replies] = surprises[kind];
+    const choices = replies.filter((_, index) => index !== last?.reply);
+    const copy = choices[Math.floor(Math.random() * choices.length)];
+    const reply = replies.indexOf(copy);
+    shownOn.set(kind, {day: today, reply});
+    try {
+      localStorage.setItem(key, `${today}:${reply}`);
     } catch { /* Storage is optional. */ }
 
     const toast = document.getElementById('easter-toast');
-    const [mark, title, copy] = surprises[kind];
     const sparks = winterOverview.active(today) ? '<span class="easter-toast-sparks" aria-hidden="true"></span>' : '';
     clearTimeout(toastTimer);
     toast.innerHTML = '<div class="easter-toast-card">' + sparks +
