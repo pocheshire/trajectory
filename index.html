@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-y22z5hVa2WYdWSjTktzPmFBuWvQUPYZswxAPiEE4bH8=' 'sha256-4p8LzJsx7mW/Fv3ARudaLVl0TAvNLxf4wHLTBTCFjEU=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-JcHVmFBGU8ec74c7712oYVas22yvc3mENAH+H7ycOqA=' 'sha256-4p8LzJsx7mW/Fv3ARudaLVl0TAvNLxf4wHLTBTCFjEU=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -265,11 +265,13 @@ aside {gap: 8px 24px}
 .through-proof .metric-value {padding-inline: 0}
 .through-dates {display: flex; flex-wrap: wrap; gap: 2px var(--page-gutter)}
 .through-rates-period {grid-template-columns: repeat(6,minmax(0,1fr))}
-.through-rates-period .through-period-value {min-block-size: calc(1.1em + 34px); margin-top: 8px; line-height: 1.1}
-.through-period-value span, .through-period-value small, .through-rates-period .through-delta {
+.through-rates-period dt {min-block-size: 1lh}
+.through-rates-period .through-period-value {min-block-size: calc(1.1em + 17px); margin-top: 5px; line-height: 1.1}
+.through-period-value:first-of-type {color: var(--muted)}
+.through-period-value small, .through-rates-period .through-delta {
   font: 12px/1.4 system-ui,sans-serif; color: var(--muted)
 }
-.through-period-value span, .through-period-value small {display: block}
+.through-period-value small {display: block}
 .through-rates-period .through-delta {border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px}
 .through-delta strong {color: var(--ink); white-space: nowrap}
 @media (max-width: 1050px) {
@@ -2191,12 +2193,13 @@ function throughComparison(before,after,[start,end]){
   const values=[['Всего откликов','applications'],['Контакты','contacts'],
     ...stages.slice(2).map((label,index)=>[label,metricKeys[index+2],'applications'])].map(([label,to,from])=>{
     const previous=conversionValue(to,from,before), current=conversionValue(to,from,after);
-    const value=(label,entry)=>'<dd class="through-period-value"><span>'+label+'</span>'+entry.text+conversionFraction(entry)+'</dd>';
-    return '<div><dt>'+label+'</dt>'+value('До периода',previous)+value('С учётом периода',current)+
+    const value=(description,entry)=>'<dd class="through-period-value" aria-describedby="'+description+'">'+
+      entry.text+conversionFraction(entry)+'</dd>';
+    return '<div><dt>'+label+'</dt>'+value('through-before',previous)+value('through-after',current)+
       '<dd class="through-delta">Изменение <strong>'+conversionDelta(previous.number,current.number,from)+'</strong></dd></div>';
   }).join('');
-  return throughPanel(values,'<p class="through-dates"><span>До периода · '+esc(start)+'</span>'+
-    '<span>С учётом периода · '+esc(end)+'</span></p>');
+  return throughPanel(values,'<p class="through-dates"><span id="through-before">До периода · '+esc(start)+'</span>'+
+    '<span id="through-after">С учётом периода · '+esc(end)+'</span></p>');
 }
 
 function conversionTable(title,rows,[start,end]){
