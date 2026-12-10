@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-fLC9eG6As9aeB3QrcO7JyEXD57yALtKD/NbfvgE+PmA=' 'sha256-KgQh7kFFrWAvpv4aKRxdtYi/h9eWKyDIa9C84LkRChE=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-fNnZrUIKvfyaHC4+HBhmMF22aZSpOXloRfPmMHQ+xjA=' 'sha256-KgQh7kFFrWAvpv4aKRxdtYi/h9eWKyDIa9C84LkRChE=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -750,10 +750,14 @@ aside {gap: 8px 24px}
 }
 .cursor-prop::before,.cursor-prop::after { content:''; position:absolute; inset:0; clip-path:polygon(10% 3%,90% 62%,60% 65%,76% 88%,60% 98%,46% 71%,21% 88%); background:#60323b; }
 .cursor-prop::after { inset:5px 5px 6px 5px; background:#fff1d2; }
-.critter-trail {
-  position:absolute; top:137px; right:11px; width:55px; height:49px; border-right:2px dashed #9d514d84;
-  border-top:2px dashed #9d514d84; border-radius:17px 20px 15px 11px; transform:rotate(28deg);
+.cursor-flight {
+  position:fixed; z-index:20; top:0; left:0; right:auto; width:28px; height:33px;
+  transform-origin:top left; filter:drop-shadow(1px 2px 2px #160c17b0);
 }
+.cursor-flight::after { inset:3px 4px; background:#fff4db; }
+#content:has(.cursor-flight:not([hidden])),
+#content:has(.cursor-flight:not([hidden])) * { cursor:none !important; }
+#content:has(.cursor-flight:not([hidden])) .cursor-docked { visibility:hidden; }
 .critter[data-petted] .cursor-prop { transform:rotate(-18deg) translate(16px,15px); }
 .critter[data-petted] .critter-quote { background:#ffe9b7; }
 
@@ -779,22 +783,23 @@ aside {gap: 8px 24px}
 .bingo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:17px; }
 .bingo-grid button {
   border:1px solid #c5a5d6; background:#fffaff; color:#3a254a; border-radius:8px; min-height:91px;
-  display:grid; place-items:center; padding:11px; text-align:center; font-size:15px; font-weight:750;
+  display:grid; place-content:center; padding:9px; text-align:center; font-size:15px; font-weight:750;
+  overflow-wrap:anywhere;
 }
 .bingo-grid button[aria-pressed=true] {
   background:linear-gradient(145deg,#deccf8,#e6d4fc); color:#422451; border-color:#9271b1;
   box-shadow:inset 0 0 0 2px #f4eaff;
 }
 .bingo-grid button .bingo-tick { display:none; }
+.bingo-grid button[aria-pressed=true] .bingo-tick { display:block; font-size:11px; line-height:1; }
 .bingo-grid button[data-bingo-win] {
   background:repeating-linear-gradient(-40deg,#e6f4bd,#e6f4bd 3px,#eaf7c9 3px,#eaf7c9 8px);
   color:#344523; border-color:#6a8055; box-shadow:inset 0 0 0 2px #f3fcdf; gap:2px; align-content:center;
 }
-.bingo-grid button[data-bingo-win] .bingo-tick { display:block; font-size:11px; color:#526944; line-height:1; }
+.bingo-grid button[data-bingo-win] .bingo-tick { color:#526944; }
 .bingo-grid button:focus-visible { outline-color:#672e90; }
 .bingo-footer { display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:12px; }
 .bingo-verdict { min-height:26px; display:flex; align-items:center; font-size:14px; font-weight:650; color:#4e395d; }
-.bingo-footer button:disabled { opacity:.55; cursor:default; }
 .bingo-footer button {
   border:1px solid #bca4d0; border-radius:7px; background:#f1e2fb; color:#4b2d62;
   padding:6px 9px; font-size:12px;
@@ -817,34 +822,34 @@ aside {gap: 8px 24px}
 }
 .oracle .egg-close { position:absolute; right:12px; top:12px; border:1px solid #705887; color:#dac6f5; background:#302340; }
 .oracle h2 { font:29px/1.06 Georgia,serif; letter-spacing:-.045em; margin:0 19px; text-align:center; }
-.oracle > p { margin:0; color:#dcbfe9; font-size:12px; text-align:center; }
-.oracle-stars { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.7; }
-.oracle-stars { color:#d7c2ef; font-size:22px; text-shadow:25px -60px #c5a6eb, 227px -85px #cdb3ed, 258px 49px #cdb3ed, 27px 125px #bfa3de; padding: 126px 0 0 28px; }
+.oracle > p { margin:0; color:#e4d3f0; font-size:14px; text-align:center; text-wrap:balance; }
 .oracle-ball {
-  position:relative; display:grid; place-items:center; width:206px; height:206px; margin:8px 0 3px; border-radius:50%;
+  position:relative; display:grid; place-items:center; width:150px; height:150px; margin:5px 0 3px; border-radius:50%;
   border:1px solid #7c6a9c; background:
     radial-gradient(ellipse at 35% 12%,#9f8bb17c,transparent 42%),
     radial-gradient(ellipse at 76% 77%,#443668,transparent 48%),
     radial-gradient(circle at 44% 42%,#353248,#191724 65%,#110f20);
   box-shadow:inset 8px 8px 21px #8e73a53b,inset -12px -13px 21px #0a091aaf,0 13px 28px #170e28;
 }
-.oracle-ball::before {
-  content:''; position:absolute; top:16px; left:36px; width:77px; height:35px; border-radius:50%; transform:rotate(-23deg);
-  background:linear-gradient(90deg,transparent,#e1cce772,transparent); filter:blur(4px);
-}
 .oracle-eye {
-  width:135px; height:135px; border:3px solid #110b1b; border-radius:50%; position:relative;
+  width:100px; height:100px; border:3px solid #110b1b; border-radius:50%; position:relative;
   display:grid; place-items:center; background:radial-gradient(circle,#3e2855,#21162c 68%,#291b43);
   box-shadow:inset 0 5px 10px #0e051c,0 0 0 2px #66547e; transform:rotate(-7deg);
 }
 .oracle-triangle {
-  position:absolute; top:23px; left:9px; width:112px; height:94px;
+  position:absolute; top:16px; left:6px; width:81px; height:69px;
   clip-path:polygon(50% 0,100% 96%,0 96%);
   background:linear-gradient(155deg,#ce97ff,#8652c3 55%,#5f339e); filter:drop-shadow(0 0 8px #dcb0ff);
 }
-.oracle-eye span { z-index:1; width:99px; position:relative; top:13px; font:850 24px/.88 Georgia,serif; letter-spacing:-.07em; text-align:center; color:#fff0ff; transform:rotate(7deg); }
-.oracle .oracle-answer { min-height:45px; font:17px/1.18 Georgia,serif; color:#f0dfff; max-width:27ch; text-wrap:balance; }
-.oracle button.oracle-shake { font-size:12px; padding:6px 11px; color:#fae3ff; border:1px solid #926bb1; border-radius:7px; background:#513469; font-weight:650; }
+.oracle-eye span { z-index:1; position:relative; top:8px; font-size:25px; color:#fff0ff; }
+.oracle .oracle-answer-box {
+  width:100%; min-height:96px; padding:9px 11px 11px; text-align:center;
+  border:1px solid #76569a; border-radius:9px; background:#1e172c;
+}
+.oracle-answer-box > span { font-size:11px; font-weight:650; color:#d9bcef; }
+.oracle .oracle-answer { margin:3px 0 0; font:18px/1.2 Georgia,serif; color:#fbecff; text-wrap:balance; }
+.oracle-answer:empty::before { content:'Появится здесь'; color:#c9b9d8; }
+.oracle button.oracle-shake { font-size:14px; padding:7px 13px; color:#220d37; border:1px solid #f1d7ff; border-radius:7px; background:#e2c1ff; font-weight:680; }
 [hidden].oracle,[hidden].critter { display:none; }
 @media(max-width:720px) {
   .critter-layout:has(.critter:not([hidden])) { grid-template-columns:1fr; }
@@ -854,14 +859,7 @@ aside {gap: 8px 24px}
   .bingo-ink { padding:20px 14px; }
   .bingo-ink h2 { font-size:36px; }
   .bingo-sticker { display:none; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .critter:not([hidden]) .cursor-prop { animation: cursor-grab .48s ease-out; }
-  @keyframes cursor-grab {
-    from { transform:translate(-85px,-22px) rotate(0); }
-    to { transform:rotate(22deg); }
-  }
+  .bingo-grid button { font-size:clamp(12px,3.3vw,15px); }
 }
 </style>
 <style>.offline [hidden]{display:none!important}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}.web-documents{margin:0 clamp(16px,4vw,48px) 28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.web-documents p{margin:0 0 8px;max-width:85ch}.web-documents details{margin:8px 0}.web-documents summary{cursor:pointer}.web-documents details p:first-of-type{margin-top:10px}</style></head>
@@ -2993,28 +2991,86 @@ const winterOverview = (() => {
 
 const easterEggs = (() => {
   const phrases = [
-    '«Мы одна семья»', '«Пришлите резюме»', '«Вилка обсуждается»',
-    '«Коллеги, меня слышно?»', '«Давайте созвонимся»', '«Тестовое на полчаса»',
-    '«Ищем рок-звезду»', '«Мы на связи»', '«Вернёмся в пятницу»'
+    'Назовите зарплатные ожидания', 'Вилка зависит от уровня', 'Когда готовы выйти?',
+    'Есть ли у вас другие офферы?', 'Почему решили сменить работу?', 'Пришлите резюме в PDF',
+    'Можете показать пару кейсов?', 'Готовы работать по Москве?', 'Удобно сегодня в 18:30?',
+    'Заполните короткую анкету', 'Давайте на 15 минут созвонимся', 'Расскажите о последнем проекте',
+    'С кем вы работали в команде?', 'Какой формат работы вам подходит?', 'Готовы иногда приезжать в офис?',
+    'Пришлите ссылку на портфолио', 'У вас микрофон выключен', 'У нас ещё один этап',
+    'Познакомим с руководителем', 'Тестовое обычно занимает пару часов', 'Можно сдать тестовое до понедельника?',
+    'Можете дать контакты для рекомендаций?', 'Как у вас с английским?', 'Сейчас уточню у нанимающего',
+    'Пока собираем обратную связь', 'Можем перенести на завтра?', 'Коллега пока в отпуске',
+    'Ещё не всех кандидатов посмотрели', 'Нам нужно ещё пару дней', 'Вернусь с ответом к пятнице',
+    'Позицию поставили на паузу', 'Оффер ещё на согласовании', 'Бюджет на роль пока не утвердили',
+    'Пока двигаемся с другим кандидатом', 'Сохраним ваш контакт', 'Кажется, мы вам уже писали'
   ];
   const lines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6],
     [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]
   ];
-  const checked = new Set();
   const fortunes = [
-    ['Кофе', 'Сигнал из астрала: открой холодильник. Почту ты уже проверял.'],
-    ['Мяу', 'Связь устанавливается. Пинг лежит на роутере.'],
-    ['Скоро', 'Спроси снова после пятницы. Шар пока уточняет, после какой.'],
-    ['Упс', 'Шар увидел будущее, но забыл включить запись.'],
-    ['Тс-с', 'Рекрутер печатает… Это заставка шара.']
+    'Сигнал из астрала: открой холодильник. Почту ты уже проверял.',
+    'Связь устанавливается. Пинг лежит на роутере.',
+    'Шар видит пятницу. С номером недели пока сложно.',
+    'Шар увидел будущее, но забыл включить запись.',
+    'Рекрутер печатает… Это заставка шара.',
+    'Зарплатную вилку видит только нанимающий. Шар видит только обед.',
+    'Тестовое на полчаса. Включая четыре часа на оформление.',
+    'Оффер на согласовании. У согласующего выключены уведомления.',
+    'Шар зарезервировал последний слот на пятницу, 18:55.',
+    'Да. Шар не расслышал вопрос, но решил звучать уверенно.',
+    'Конечно. Осталось только познакомиться с ещё одним руководителем.',
+    'Ответ у коллеги в отпуске. Коллега — это шар.',
+    'Шар написал «спасибо за обратную связь» и пошёл гулять.',
+    'Встреча на 15 минут. Шар забронировал переговорку на час.',
+    'Шар в резерве. Рядом с твоим резюме и запасной зарядкой.',
+    'Сейчас бы ответить, но шар просит прислать вопрос ещё раз в PDF.',
+    'Нам понравился ваш опыт. Особенно часть, где у нас уже согласован бюджет.',
+    'В понедельник будет яснее. Так сказал шар в прошлый понедельник.',
+    'Согласование прошло согласование. Осталось согласовать результат.',
+    'Шар предлагает созвон. У него свободно вчера в 11:00.',
+    'В календаре нашлось окно. Оно выходит во двор.',
+    'Шар перелистал резюме и спросил, знакомы ли вы с Excel.',
+    'С вами свяжутся. Шар поставил на чайник.',
+    'Ожидания по зарплате совпали. Теперь нужно найти бюджет с такими же ожиданиями.'
   ];
   const catReplies = [
     '«Мр-р-р. Взятку принял. Курсор оставлю».',
     '«Ещё раз за ушком. И я подумаю».',
     '«Ладно. Могу вернуть коврик для мыши».'
   ];
-  let fortune = 0;
+  const checked = new Set();
+  let bingoDeck = [];
+  let card = [];
+  let fortuneDeck = [];
+  let lastFortune;
+
+  function shuffled(items) {
+    const deck = [...items];
+    for (let index = deck.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [deck[index], deck[other]] = [deck[other], deck[index]];
+    }
+    return deck;
+  }
+
+  function dealCard() {
+    if (!bingoDeck.length) {
+      const previous = new Set(card);
+      bingoDeck = shuffled(phrases).sort((a, b) => Number(previous.has(a)) - Number(previous.has(b)));
+    }
+    card = bingoDeck.splice(0, 9);
+    checked.clear();
+  }
+
+  function drawFortune() {
+    if (!fortuneDeck.length) {
+      fortuneDeck = shuffled(fortunes);
+      if (fortuneDeck.at(-1) === lastFortune) fortuneDeck.unshift(fortuneDeck.pop());
+    }
+    lastFortune = fortuneDeck.pop();
+    return lastFortune;
+  }
 
   const catButton = () => '<button class="button easter-trigger cursor-cat-button" type="button" id="cursor-cat-button" ' +
     'aria-controls="cursor-cat" aria-expanded="false">' + icon('star') + '<span>Выпустить кота</span></button>';
@@ -3022,18 +3078,54 @@ const easterEggs = (() => {
   const catPanel = () => '<section id="cursor-cat" class="critter" aria-label="Кот Пинг" hidden>' +
     '<h2>Пинг украл курсор</h2><p class="critter-quote" role="status">«Курсор был ничей. Теперь мой».</p>' +
     '<canvas aria-hidden="true" width="608" height="460"></canvas>' +
-    '<span class="cursor-prop" aria-hidden="true"></span><span class="critter-trail" aria-hidden="true"></span>' +
+    '<span class="cursor-prop cursor-docked" aria-hidden="true"></span>' +
     '<footer><button type="button" data-pet-cat>Погладить</button>' +
-    '<button type="button" data-return-cursor>Вернуть курсор</button></footer></section>';
+    '<button type="button" data-return-cursor>Вернуть курсор</button></footer></section>' +
+    '<span class="cursor-prop cursor-flight" aria-hidden="true" hidden></span>';
 
   function mountCat(container) {
     const trigger = container.querySelector('#cursor-cat-button');
     const panel = container.querySelector('#cursor-cat');
     const label = trigger.querySelector('span');
     const quote = panel.querySelector('[role="status"]');
+    const dock = panel.querySelector('.cursor-docked');
+    const flight = container.querySelector('.cursor-flight');
     let pets = 0;
+    let activeSteal;
+
+    function steal(event) {
+      const mouse = event.pointerType ? event.pointerType === 'mouse' :
+        event.detail > 0 && matchMedia('(any-pointer: fine)').matches;
+      if (!mouse || matchMedia('(prefers-reduced-motion: reduce)').matches || !flight.animate) return;
+      const target = dock.getBoundingClientRect();
+      const x = event.clientX - 2;
+      const y = event.clientY - 1;
+      const reachX = target.left + 5;
+      const reachY = target.top + 6;
+      flight.hidden = false;
+      const animation = flight.animate([
+        {transform: 'translate(' + x + 'px, ' + y + 'px) rotate(0)'},
+        {transform: 'translate(' + x + 'px, ' + y + 'px) rotate(-12deg)', offset: 0.18},
+        {transform: 'translate(' + reachX + 'px, ' + reachY + 'px) rotate(22deg)'}
+      ], {duration: 760, easing: 'ease-in-out'});
+      const listeners = new AbortController();
+      const options = {signal: listeners.signal};
+      function stop() {
+        listeners.abort();
+        flight.hidden = true;
+        animation.cancel();
+        activeSteal = undefined;
+      }
+      activeSteal = stop;
+      animation.onfinish = stop;
+      container.addEventListener('pointerleave', stop, options);
+      window.addEventListener('blur', stop, options);
+      window.addEventListener('pointerdown', stop, {...options, capture: true});
+      window.addEventListener('keydown', event => { if (event.key === 'Escape') stop(); }, options);
+    }
 
     function show(open) {
+      activeSteal?.();
       panel.hidden = !open;
       trigger.setAttribute('aria-expanded', String(open));
       label.textContent = open ? 'Кот на свободе' : 'Выпустить кота';
@@ -3044,8 +3136,11 @@ const easterEggs = (() => {
       }
     }
 
-    trigger.addEventListener('click', () => show(panel.hidden));
     trigger.addEventListener('click', () => drawCat(panel.querySelector('canvas')), {once: true});
+    trigger.addEventListener('click', event => {
+      show(panel.hidden);
+      if (!panel.hidden) steal(event);
+    });
     panel.querySelector('[data-pet-cat]').addEventListener('click', () => {
       quote.textContent = catReplies[pets % catReplies.length];
       pets++;
@@ -3065,10 +3160,10 @@ const easterEggs = (() => {
     icon('close') + '</button><h2 id="bingo-title">Рекрутерское<br>бинго</h2>' +
     '<p>Зачеркни фразы, которые уже слышал. Собери три в ряд.</p>' +
     '<span class="bingo-sticker" aria-hidden="true" hidden>БИНГО!</span><div class="bingo-grid">' +
-    phrases.map(phrase => '<button type="button" aria-pressed="false" data-bingo-cell>' +
-      '<span class="bingo-tick" aria-hidden="true">✓</span>' + phrase + '</button>').join('') +
+    Array.from({length: 9}, () => '<button type="button" aria-pressed="false" data-bingo-cell>' +
+      '<span class="bingo-tick" aria-hidden="true">✓</span><span class="bingo-phrase"></span></button>').join('') +
     '</div><div class="bingo-footer"><p class="bingo-verdict" role="status"></p>' +
-    '<button type="button" data-reset-bingo>Сыграть заново</button></div></div></dialog>';
+    '<button type="button" data-reset-bingo>Новая карточка</button></div></div></dialog>';
 
   function mountBingo(container) {
     const trigger = container.querySelector('#bingo-button');
@@ -3081,12 +3176,12 @@ const easterEggs = (() => {
     function update() {
       const winners = new Set(lines.filter(line => line.every(index => checked.has(index))).flat());
       cells.forEach((cell, index) => {
+        cell.querySelector('.bingo-phrase').textContent = '«' + card[index] + '»';
         cell.setAttribute('aria-pressed', String(checked.has(index)));
         cell.toggleAttribute('data-bingo-win', winners.has(index));
       });
       sticker.hidden = !winners.size;
       verdict.textContent = winners.size ? 'Бинго! Приз — пятница без уточнения даты.' : '';
-      reset.disabled = !checked.size;
     }
 
     trigger.addEventListener('click', () => dialog.showModal());
@@ -3097,10 +3192,11 @@ const easterEggs = (() => {
       update();
     }));
     reset.addEventListener('click', () => {
-      checked.clear();
+      dealCard();
       update();
       cells[0].focus();
     });
+    if (!card.length) dealCard();
     update();
   }
 
@@ -3108,23 +3204,19 @@ const easterEggs = (() => {
     'aria-expanded="false" aria-controls="recruiter-oracle">' + icon('star') + 'Спросить у шара</button>' +
     '<section class="oracle" id="recruiter-oracle" aria-labelledby="oracle-title" hidden>' +
     '<button type="button" class="egg-close" data-close-oracle aria-label="Закрыть шар">' + icon('close') + '</button>' +
-    '<h2 id="oracle-title">Шар «Мы на связи»</h2><p>Что имел в виду рекрутер?</p>' +
-    '<span class="oracle-stars" aria-hidden="true">✧</span>' +
+    '<h2 id="oracle-title">Шар «Мы на связи»</h2>' +
+    '<p id="oracle-instructions">Загадай вопрос про поиск работы. Нажми «Потрясти шар».</p>' +
     '<div class="oracle-ball" aria-hidden="true"><div class="oracle-eye">' +
-    '<i class="oracle-triangle"></i><span></span></div></div>' +
-    '<p class="oracle-answer" role="status"></p><button class="oracle-shake" type="button" data-shake-oracle>' +
-    'Потрясти шар</button></section></div>';
+    '<i class="oracle-triangle"></i><span>✦</span></div></div>' +
+    '<button class="oracle-shake" type="button" data-shake-oracle aria-describedby="oracle-instructions">' +
+    'Потрясти шар</button><div class="oracle-answer-box"><span>Ответ шара</span>' +
+    '<p class="oracle-answer" role="status"></p></div></section></div>';
 
   function mountOracle(container) {
     const trigger = container.querySelector('#oracle-button');
     const panel = container.querySelector('#recruiter-oracle');
-    const word = panel.querySelector('.oracle-eye span');
     const answer = panel.querySelector('[role="status"]');
     const shake = panel.querySelector('[data-shake-oracle]');
-
-    function showAnswer() {
-      [word.textContent, answer.textContent] = fortunes[fortune];
-    }
 
     function show(open) {
       panel.hidden = !open;
@@ -3141,9 +3233,8 @@ const easterEggs = (() => {
       }
     });
     shake.addEventListener('click', () => {
-      const step = 1 + Math.floor(Math.random() * (fortunes.length - 1));
-      fortune = (fortune + step) % fortunes.length;
-      showAnswer();
+      answer.textContent = drawFortune();
+      shake.textContent = 'Потрясти ещё';
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         panel.querySelector('.oracle-ball').animate(
           [{transform: 'rotate(-8deg)'}, {transform: 'rotate(8deg)'}, {transform: 'none'}],
@@ -3151,7 +3242,6 @@ const easterEggs = (() => {
         );
       }
     });
-    showAnswer();
   }
 
   function mount(container, view) {
