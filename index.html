@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-vDWiMIxSu4Y3Zi3YFFyQQ1V6wHZ+5htBziO2gcV8a8c=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-fLC9eG6As9aeB3QrcO7JyEXD57yALtKD/NbfvgE+PmA=' 'sha256-KgQh7kFFrWAvpv4aKRxdtYi/h9eWKyDIa9C84LkRChE=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -691,6 +691,157 @@ aside {gap: 8px 24px}
   .winter-word b {color: CanvasText; background: none}
   .winter-art, .winter-mark, .winter-lights canvas, .winter-lights::after {visibility: hidden}
   .winter-glow {background: ButtonText}
+}
+</style>
+<style>.easter-trigger { background:#211925; color:#e7d4ee; border-color:#65506d; gap:7px; }
+.easter-trigger .icon { width:15px; height:15px; color:#fbc2e8; }
+.cursor-cat-button { margin-left:auto; }
+.reason-grid .cursor-cat-button { font-size:12px; }
+.critter-layout:has(.critter:not([hidden])) {
+  display:grid; grid-template-columns:minmax(0,1fr) 304px;
+  align-items:start; gap:var(--page-gutter);
+}
+.critter {
+  position:relative; isolation:isolate; display:block; min-height:311px;
+  padding:13px; overflow:hidden; border:1px solid #c18670; border-radius:14px;
+  color:#3e252a; background:
+    radial-gradient(ellipse at 82% 55%, #ffc69e, transparent 62%),
+    repeating-linear-gradient(45deg,#e9a98b14,#e9a98b14 1px,transparent 1px,transparent 7px),#f9d1ac;
+}
+.critter h2 { position:absolute; min-height:0; top:12px; left:13px; right:13px; display:flex; justify-content:space-between; align-items:center; gap:7px; font-size:13px; font-weight:750; letter-spacing:0; }
+.critter-quote {
+  position:absolute; top:35px; left:13px; z-index:1; width:215px; min-height:45px; padding:6px 9px; margin:0;
+  background:#fff0d6; border:1px solid #a36958; border-radius:10px 10px 10px 2px;
+  font:17px/1.14 Georgia,serif; box-shadow:2px 3px #dd9a79;
+}
+.critter canvas {
+  z-index:-1; position:absolute; width:100%; height:230px;
+  left:0; top:54px; pointer-events:none;
+}
+.critter footer { position:absolute; bottom:13px; left:13px; right:13px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.critter footer button {
+  background:#592c34; border:1px solid #592c34; color:#fff1dc; border-radius:7px;
+  padding:7px 10px; font-weight:650; font-size:12px;
+}
+.critter footer button + button { padding:6px 0; color:#60383a; background:transparent; border:0; }
+.cursor-prop {
+  position:absolute; right:26px; top:85px; width:42px; height:49px; transform:rotate(22deg);
+  filter:drop-shadow(3px 4px 0 #67383e64); pointer-events:none;
+}
+.cursor-prop::before,.cursor-prop::after { content:''; position:absolute; inset:0; clip-path:polygon(10% 3%,90% 62%,60% 65%,76% 88%,60% 98%,46% 71%,21% 88%); background:#60323b; }
+.cursor-prop::after { inset:5px 5px 6px 5px; background:#fff1d2; }
+.critter-trail {
+  position:absolute; top:137px; right:11px; width:55px; height:49px; border-right:2px dashed #9d514d84;
+  border-top:2px dashed #9d514d84; border-radius:17px 20px 15px 11px; transform:rotate(28deg);
+}
+.critter[data-petted] .cursor-prop { transform:rotate(-18deg) translate(16px,15px); }
+.critter[data-petted] .critter-quote { background:#ffe9b7; }
+
+.registry-toolbar .easter-trigger { margin-left:auto; }
+#recruiter-bingo {
+  position:fixed; width:min(716px,calc(100vw - 28px)); max-width:none;
+  padding:0; max-height:calc(100vh - 26px); overflow:auto;
+  border:1px solid #b492de; border-radius:17px;
+  color:#2c193d; background:#f7ecff; box-shadow:0 24px 80px #0e0014a0;
+}
+#recruiter-bingo::backdrop { background:#110719a3; backdrop-filter:blur(1.5px); }
+.bingo-ink { padding:25px 28px 20px; position:relative; }
+.bingo-ink h2 {
+  font:900 52px/.96 -apple-system,system-ui,sans-serif; letter-spacing:-.085em; margin:0 43px 10px 0;
+  color:#311845;
+}
+.bingo-ink > p { font-size:14px; color:#654d70; }
+.bingo-ink .egg-close {
+  border:1px solid #aa8abf; background:#f0dff9; color:#422751; position:absolute; right:22px; top:21px;
+}
+.egg-close { width:31px; height:31px; border-radius:7px; display:grid; place-items:center; padding:0; }
+.egg-close .icon { width:16px; height:16px; }
+.bingo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:17px; }
+.bingo-grid button {
+  border:1px solid #c5a5d6; background:#fffaff; color:#3a254a; border-radius:8px; min-height:91px;
+  display:grid; place-items:center; padding:11px; text-align:center; font-size:15px; font-weight:750;
+}
+.bingo-grid button[aria-pressed=true] {
+  background:linear-gradient(145deg,#deccf8,#e6d4fc); color:#422451; border-color:#9271b1;
+  box-shadow:inset 0 0 0 2px #f4eaff;
+}
+.bingo-grid button .bingo-tick { display:none; }
+.bingo-grid button[data-bingo-win] {
+  background:repeating-linear-gradient(-40deg,#e6f4bd,#e6f4bd 3px,#eaf7c9 3px,#eaf7c9 8px);
+  color:#344523; border-color:#6a8055; box-shadow:inset 0 0 0 2px #f3fcdf; gap:2px; align-content:center;
+}
+.bingo-grid button[data-bingo-win] .bingo-tick { display:block; font-size:11px; color:#526944; line-height:1; }
+.bingo-grid button:focus-visible { outline-color:#672e90; }
+.bingo-footer { display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:12px; }
+.bingo-verdict { min-height:26px; display:flex; align-items:center; font-size:14px; font-weight:650; color:#4e395d; }
+.bingo-footer button:disabled { opacity:.55; cursor:default; }
+.bingo-footer button {
+  border:1px solid #bca4d0; border-radius:7px; background:#f1e2fb; color:#4b2d62;
+  padding:6px 9px; font-size:12px;
+}
+.bingo-sticker {
+  position:absolute; top:30px; right:77px; padding:7px 12px; transform:rotate(8deg);
+  font:900 16px/1 Menlo,monospace; color:#351c25; background:#ffbe83;
+  border:1px dashed #a15368; box-shadow:2px 3px #bb7ca4;
+}
+
+.easter-conversion-controls { position:relative; padding-inline-end:158px; }
+.easter-conversion-controls .conversion-controls { grid-template-columns: repeat(var(--page-columns), minmax(0, 1fr)); }
+.oracle-controls { position:absolute; right:0; bottom:0; }
+.oracle {
+  position:absolute; z-index:4; top:calc(100% + 10px); right:0; width:min(354px,calc(100vw - 32px));
+  display:grid; gap:9px; justify-items:center; padding:15px 17px 17px; border:1px solid #7d68a9;
+  border-radius:15px; color:#eee2ff;
+  background:radial-gradient(ellipse at 50% 30%,#443364,#241b36 66%,#1d162b);
+  box-shadow:0 13px 35px #0e081ace; overflow:hidden; isolation:isolate;
+}
+.oracle .egg-close { position:absolute; right:12px; top:12px; border:1px solid #705887; color:#dac6f5; background:#302340; }
+.oracle h2 { font:29px/1.06 Georgia,serif; letter-spacing:-.045em; margin:0 19px; text-align:center; }
+.oracle > p { margin:0; color:#dcbfe9; font-size:12px; text-align:center; }
+.oracle-stars { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.7; }
+.oracle-stars { color:#d7c2ef; font-size:22px; text-shadow:25px -60px #c5a6eb, 227px -85px #cdb3ed, 258px 49px #cdb3ed, 27px 125px #bfa3de; padding: 126px 0 0 28px; }
+.oracle-ball {
+  position:relative; display:grid; place-items:center; width:206px; height:206px; margin:8px 0 3px; border-radius:50%;
+  border:1px solid #7c6a9c; background:
+    radial-gradient(ellipse at 35% 12%,#9f8bb17c,transparent 42%),
+    radial-gradient(ellipse at 76% 77%,#443668,transparent 48%),
+    radial-gradient(circle at 44% 42%,#353248,#191724 65%,#110f20);
+  box-shadow:inset 8px 8px 21px #8e73a53b,inset -12px -13px 21px #0a091aaf,0 13px 28px #170e28;
+}
+.oracle-ball::before {
+  content:''; position:absolute; top:16px; left:36px; width:77px; height:35px; border-radius:50%; transform:rotate(-23deg);
+  background:linear-gradient(90deg,transparent,#e1cce772,transparent); filter:blur(4px);
+}
+.oracle-eye {
+  width:135px; height:135px; border:3px solid #110b1b; border-radius:50%; position:relative;
+  display:grid; place-items:center; background:radial-gradient(circle,#3e2855,#21162c 68%,#291b43);
+  box-shadow:inset 0 5px 10px #0e051c,0 0 0 2px #66547e; transform:rotate(-7deg);
+}
+.oracle-triangle {
+  position:absolute; top:23px; left:9px; width:112px; height:94px;
+  clip-path:polygon(50% 0,100% 96%,0 96%);
+  background:linear-gradient(155deg,#ce97ff,#8652c3 55%,#5f339e); filter:drop-shadow(0 0 8px #dcb0ff);
+}
+.oracle-eye span { z-index:1; width:99px; position:relative; top:13px; font:850 24px/.88 Georgia,serif; letter-spacing:-.07em; text-align:center; color:#fff0ff; transform:rotate(7deg); }
+.oracle .oracle-answer { min-height:45px; font:17px/1.18 Georgia,serif; color:#f0dfff; max-width:27ch; text-wrap:balance; }
+.oracle button.oracle-shake { font-size:12px; padding:6px 11px; color:#fae3ff; border:1px solid #926bb1; border-radius:7px; background:#513469; font-weight:650; }
+[hidden].oracle,[hidden].critter { display:none; }
+@media(max-width:720px) {
+  .critter-layout:has(.critter:not([hidden])) { grid-template-columns:1fr; }
+  .critter { grid-row:1; max-width:304px; }
+  .easter-conversion-controls { padding-inline-end:0; }
+  .oracle-controls { position:relative; display:flex; justify-content:flex-end; margin-bottom:12px; }
+  .bingo-ink { padding:20px 14px; }
+  .bingo-ink h2 { font-size:36px; }
+  .bingo-sticker { display:none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .critter:not([hidden]) .cursor-prop { animation: cursor-grab .48s ease-out; }
+  @keyframes cursor-grab {
+    from { transform:translate(-85px,-22px) rotate(0); }
+    to { transform:rotate(22deg); }
+  }
 }
 </style>
 <style>.offline [hidden]{display:none!important}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}.web-documents{margin:0 clamp(16px,4vw,48px) 28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.web-documents p{margin:0 0 8px;max-width:85ch}.web-documents details{margin:8px 0}.web-documents summary{cursor:pointer}.web-documents details p:first-of-type{margin-top:10px}</style></head>
@@ -2093,11 +2244,11 @@ function processSummary(i) {
   return header+(contact?'<p>'+esc(contact)+'</p>':'')+'<div class="evidence">'+vacancy+evidenceLinks(i.statusEvidence)+'</div></section>';
 }
 
-function groupFilterButtons(kind) {
+function groupFilterButtons(kind, extra = '') {
   const groups = Object.entries({all:'Все',...reasons,deferred:'Отложенные'});
   return '<div class="reason-grid" role="group" aria-label="Фильтр по процессу">'+groups.map(([key,label]) =>
     '<button type="button" class="reason '+(kind===key?'selected':'')+'" aria-pressed="'+(kind===key)+'" data-reason="'+key+'"><span>'+
-    esc(label)+'</span><b>'+queue(key).length+'</b></button>').join('')+'</div>';
+    esc(label)+'</span><b>'+queue(key).length+'</b></button>').join('')+extra+'</div>';
 }
 
 function actionDeadline(a,until){
@@ -2816,6 +2967,251 @@ const winterOverview = (() => {
 })();
 </script>
 <script>'use strict';
+
+const easterEggs = (() => {
+  const phrases = [
+    '«Мы одна семья»', '«Пришлите резюме»', '«Вилка обсуждается»',
+    '«Коллеги, меня слышно?»', '«Давайте созвонимся»', '«Тестовое на полчаса»',
+    '«Ищем рок-звезду»', '«Мы на связи»', '«Вернёмся в пятницу»'
+  ];
+  const lines = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6],
+    [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]
+  ];
+  const checked = new Set();
+  const fortunes = [
+    ['Кофе', 'Сигнал из астрала: открой холодильник. Почту ты уже проверял.'],
+    ['Мяу', 'Связь устанавливается. Пинг лежит на роутере.'],
+    ['Скоро', 'Спроси снова после пятницы. Шар пока уточняет, после какой.'],
+    ['Упс', 'Шар увидел будущее, но забыл включить запись.'],
+    ['Тс-с', 'Рекрутер печатает… Это заставка шара.']
+  ];
+  const catReplies = [
+    '«Мр-р-р. Взятку принял. Курсор оставлю».',
+    '«Ещё раз за ушком. И я подумаю».',
+    '«Ладно. Могу вернуть коврик для мыши».'
+  ];
+  let fortune = 0;
+
+  const catButton = () => '<button class="button easter-trigger cursor-cat-button" type="button" id="cursor-cat-button" ' +
+    'aria-controls="cursor-cat" aria-expanded="false">' + icon('star') + '<span>Выпустить кота</span></button>';
+
+  const catPanel = () => '<section id="cursor-cat" class="critter" aria-label="Кот Пинг" hidden>' +
+    '<h2>Пинг украл курсор</h2><p class="critter-quote" role="status">«Курсор был ничей. Теперь мой».</p>' +
+    '<canvas aria-hidden="true" width="608" height="460"></canvas>' +
+    '<span class="cursor-prop" aria-hidden="true"></span><span class="critter-trail" aria-hidden="true"></span>' +
+    '<footer><button type="button" data-pet-cat>Погладить</button>' +
+    '<button type="button" data-return-cursor>Вернуть курсор</button></footer></section>';
+
+  function mountCat(container) {
+    const trigger = container.querySelector('#cursor-cat-button');
+    const panel = container.querySelector('#cursor-cat');
+    const label = trigger.querySelector('span');
+    const quote = panel.querySelector('[role="status"]');
+    let pets = 0;
+
+    function show(open) {
+      panel.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Кот на свободе' : 'Выпустить кота';
+      if (open) {
+        pets = 0;
+        delete panel.dataset.petted;
+        quote.textContent = '«Курсор был ничей. Теперь мой».';
+      }
+    }
+
+    trigger.addEventListener('click', () => show(panel.hidden));
+    trigger.addEventListener('click', () => drawCat(panel.querySelector('canvas')), {once: true});
+    panel.querySelector('[data-pet-cat]').addEventListener('click', () => {
+      quote.textContent = catReplies[pets % catReplies.length];
+      pets++;
+      panel.dataset.petted = '';
+    });
+    panel.querySelector('[data-return-cursor]').addEventListener('click', () => {
+      show(false);
+      trigger.focus();
+    });
+  }
+
+  const bingoButton = () => '<button class="button easter-trigger bingo-button" type="button" id="bingo-button" ' +
+    'aria-haspopup="dialog" aria-controls="recruiter-bingo">' + icon('grid') + 'Играть в бинго</button>';
+
+  const bingo = () => '<dialog id="recruiter-bingo" aria-labelledby="bingo-title">' +
+    '<div class="bingo-ink"><button class="egg-close" type="button" data-close-bingo aria-label="Закрыть бинго">' +
+    icon('close') + '</button><h2 id="bingo-title">Рекрутерское<br>бинго</h2>' +
+    '<p>Зачеркни фразы, которые уже слышал. Собери три в ряд.</p>' +
+    '<span class="bingo-sticker" aria-hidden="true" hidden>БИНГО!</span><div class="bingo-grid">' +
+    phrases.map(phrase => '<button type="button" aria-pressed="false" data-bingo-cell>' +
+      '<span class="bingo-tick" aria-hidden="true">✓</span>' + phrase + '</button>').join('') +
+    '</div><div class="bingo-footer"><p class="bingo-verdict" role="status"></p>' +
+    '<button type="button" data-reset-bingo>Сыграть заново</button></div></div></dialog>';
+
+  function mountBingo(container) {
+    const trigger = container.querySelector('#bingo-button');
+    const dialog = container.querySelector('#recruiter-bingo');
+    const cells = [...dialog.querySelectorAll('[data-bingo-cell]')];
+    const verdict = dialog.querySelector('.bingo-verdict');
+    const sticker = dialog.querySelector('.bingo-sticker');
+    const reset = dialog.querySelector('[data-reset-bingo]');
+
+    function update() {
+      const winners = new Set(lines.filter(line => line.every(index => checked.has(index))).flat());
+      cells.forEach((cell, index) => {
+        cell.setAttribute('aria-pressed', String(checked.has(index)));
+        cell.toggleAttribute('data-bingo-win', winners.has(index));
+      });
+      sticker.hidden = !winners.size;
+      verdict.textContent = winners.size ? 'Бинго! Приз — пятница без уточнения даты.' : '';
+      reset.disabled = !checked.size;
+    }
+
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.querySelector('[data-close-bingo]').addEventListener('click', () => dialog.close());
+    cells.forEach((cell, index) => cell.addEventListener('click', () => {
+      if (checked.has(index)) checked.delete(index);
+      else checked.add(index);
+      update();
+    }));
+    reset.addEventListener('click', () => {
+      checked.clear();
+      update();
+      cells[0].focus();
+    });
+    update();
+  }
+
+  const oracle = () => '<div class="oracle-controls"><button class="button easter-trigger" type="button" id="oracle-button" ' +
+    'aria-expanded="false" aria-controls="recruiter-oracle">' + icon('star') + 'Спросить у шара</button>' +
+    '<section class="oracle" id="recruiter-oracle" aria-labelledby="oracle-title" hidden>' +
+    '<button type="button" class="egg-close" data-close-oracle aria-label="Закрыть шар">' + icon('close') + '</button>' +
+    '<h2 id="oracle-title">Шар «Мы на связи»</h2><p>Что имел в виду рекрутер?</p>' +
+    '<span class="oracle-stars" aria-hidden="true">✧</span>' +
+    '<div class="oracle-ball" aria-hidden="true"><div class="oracle-eye">' +
+    '<i class="oracle-triangle"></i><span></span></div></div>' +
+    '<p class="oracle-answer" role="status"></p><button class="oracle-shake" type="button" data-shake-oracle>' +
+    'Потрясти шар</button></section></div>';
+
+  function mountOracle(container) {
+    const trigger = container.querySelector('#oracle-button');
+    const panel = container.querySelector('#recruiter-oracle');
+    const word = panel.querySelector('.oracle-eye span');
+    const answer = panel.querySelector('[role="status"]');
+    const shake = panel.querySelector('[data-shake-oracle]');
+
+    function showAnswer() {
+      [word.textContent, answer.textContent] = fortunes[fortune];
+    }
+
+    function show(open) {
+      panel.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      (open ? shake : trigger).focus();
+    }
+
+    trigger.addEventListener('click', () => show(panel.hidden));
+    panel.querySelector('[data-close-oracle]').addEventListener('click', () => show(false));
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        show(false);
+      }
+    });
+    shake.addEventListener('click', () => {
+      const step = 1 + Math.floor(Math.random() * (fortunes.length - 1));
+      fortune = (fortune + step) % fortunes.length;
+      showAnswer();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        panel.querySelector('.oracle-ball').animate(
+          [{transform: 'rotate(-8deg)'}, {transform: 'rotate(8deg)'}, {transform: 'none'}],
+          {duration: 260}
+        );
+      }
+    });
+    showAnswer();
+  }
+
+  function mount(container, view) {
+    if (view === 'queue') mountCat(container);
+    if (view === 'applications') mountBingo(container);
+    if (view === 'analytics') mountOracle(container);
+  }
+
+  function dot(c, x, y, radius, color) {
+    c.fillStyle = color;
+    c.beginPath();
+    c.arc(x, y, radius, 0, Math.PI * 2);
+    c.fill();
+  }
+  function shape(c, path, color, line, width = 2) {
+    const drawing = new Path2D(path);
+    if (color) { c.fillStyle = color; c.fill(drawing); }
+    if (line) { c.strokeStyle = line; c.lineWidth = width; c.stroke(drawing); }
+  }
+  function random(seed) {
+    let index = seed;
+    return () => {
+      index = (Math.imul(index, 1664525) + 1013904223) >>> 0;
+      return index / 4294967296;
+    };
+  }
+  function drawCat(canvas) {
+    const c = canvas.getContext('2d');
+    if (!c) return;
+    c.scale(2, 2);
+    c.translate(-218, -3);
+    c.scale(.765, .86);
+    const rand=random(101);
+    const ink='#5d2f32', dark='#39202b', ruddy='#c56e51', deep='#ad513e', fur='#e09162', cream='#ffdfb6', pink='#d9a09a';
+    c.lineJoin='round'; c.lineCap='round';
+    dot(c,467,113,102,'#eea776');
+    dot(c,467,113,92,'#f6c39b');
+    for(let i=0;i<3300;i++) {
+      const x=298+rand()*313, y=rand()*251;
+      if ((x-467)**2+(y-113)**2<102**2) dot(c,x,y,.2+rand()*.75,'#a5554633');
+    }
+    const stars=[[353,69,9],[589,47,9],[583,137,6],[564,85,5],[374,111,5],[611,80,5],[552,35,3]];
+    stars.forEach(([x,y,d])=>shape(c,`M${x-d} ${y}Q${x} ${y-1} ${x} ${y-d}Q${x+1} ${y} ${x+d} ${y}Q${x} ${y+1} ${x} ${y+d}Q${x-1} ${y} ${x-d} ${y}Z`,ink,null));
+    shape(c,'M305 220 Q389 211 557 209 L629 225 Q637 231 625 236 L357 242 Q338 241 334 238Z','#b9655266',null);
+    shape(c,'M493 185 C528 181 548 169 565 173 C590 180 598 162 589 153 C585 149 588 142 594 142 C611 141 621 166 607 183 C590 205 545 193 520 209Z',ruddy,ink,3);
+    shape(c,'M590 146Q597 151 598 161M601 151Q609 157 610 169M579 175Q583 181 582 191',null,deep,3);
+    shape(c,'M445 139 C462 112 506 117 525 138 C543 158 553 195 522 213 C501 223 457 218 436 212 C412 207 411 174 426 157Z',fur,ink,3.2);
+    shape(c,'M496 125 C514 135 525 147 530 173 M514 132 Q539 154 540 173 M477 130 Q500 139 506 158',null,deep,5);
+    shape(c,'M450 180 Q481 168 490 185 Q495 198 482 212 L428 216 Q400 218 398 208 Q396 196 418 191Z',cream,ink,3);
+    shape(c,'M423 207q-5 0-5 6m14-7q-6 2-6 7m38-19q-13 3-11 12',null,ruddy,2);
+    shape(c,'M373 101 Q364 72 373 53 Q379 47 405 73 Q426 67 452 75 Q477 52 486 60 Q495 68 488 107 Q501 130 487 152 Q472 177 433 177 Q393 176 377 153 Q358 137 373 101Z',fur,ink,3.4);
+    shape(c,'M377 67Q375 81 383 98L398 83Z',pink,ink,1.8);
+    shape(c,'M477 70Q480 82 474 99L462 84Z',pink,ink,1.8);
+    shape(c,'M417 75 Q420 89 425 99 Q429 83 430 74M437 75Q440 86 441 100Q446 86 450 77M377 109Q389 108 397 114 M369 119Q386 119 394 124 M485 105Q469 108 466 114 M493 117Q478 119 470 124',null,deep,4.7);
+    shape(c,'M384 146 C380 134 398 134 411 137 Q431 125 446 138 C462 133 482 137 485 145 C489 156 466 170 443 173 C415 177 395 168 384 146Z',cream,null);
+    shape(c,'M392 124Q401 118 411 125M450 125Q460 118 470 125',null,dark,3.4);
+    shape(c,'M425 138Q432 133 440 138Q440 142 433 145Q426 142 425 138Z',ink,null);
+    shape(c,'M433 145Q432 153 423 152M433 145Q435 152 442 153M402 150L377 144M400 156L376 157M459 151L486 144M461 157L489 156',null,ink,1.7);
+    shape(c,'M377 104C362 105 359 117 362 129C364 136 372 138 376 132ZM485 103C498 102 504 114 500 128Q497 137 488 132Z',dark,ink,2.1);
+    shape(c,'M372 103C372 86 385 70 402 68C422 62 450 63 467 75Q485 86 489 104',null,dark,5.5);
+    shape(c,'M375 98C378 85 390 74 407 70C433 65 453 69 466 79',null,'#995371',1.8);
+    shape(c,'M496 130 Q494 146 479 148 L465 148',null,dark,2.6);
+    shape(c,'M459 145L470 146Q473 148 469 151L459 152Q455 149 459 145Z',dark,null);
+    shape(c,'M371 212 L547 205 L577 223 Q581 228 575 232 L386 244 Q376 244 370 240 L343 223 Q341 217 348 216Z','#674152',ink,2.7);
+    shape(c,'M369 214L544 207L571 223L384 237L347 219Z','#a5707a',dark,1.5);
+    for(let row=0;row<3;row++) {
+      for(let col=0;col<13;col++) {
+        const x=365+13.2*col+row*6, y=220-.62*col+row*4.4;
+        shape(c,`M${x} ${y} l9 -.5l4 2.5 l-9 .7 Z`,'#563346',null);
+      }
+    }
+    shape(c,'M391 230Q382 223 393 216Q403 210 418 212Q430 213 432 221Q429 228 410 232Q396 234 391 230Z',cream,ink,2.4);
+    shape(c,'M402 226q-4 0-5 5m13-5q-5 2-5 5',null,ruddy,1.7);
+    shape(c,'M497 227q-8-10 3-14q15-7 30-4q14 3 12 10q-1 7-19 10q-18 5-26-2Z',cream,ink,2.4);
+    shape(c,'M512 224q-7 2-8 5m18-6q-7 2-8 6',null,ruddy,1.7);
+    shape(c,'M552 98 q13 3 12 15 M557 90 q20 6 18 24 M563 81 q27 8 25 31',null,ink,1.5);
+
+  }
+
+  return {catButton, catPanel, bingoButton, bingo, oracle, mount};
+})();
+</script>
+<script>'use strict';
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
@@ -3135,7 +3531,8 @@ function conversionTotals(){
 }
 function analytics(){
   const comparison=conversionPeriod==='all'?null:conversionComparison();
-  return heading('Конверсии','',{date:true})+conversionControls(comparison?.status)+'<div id="conversion-results">'+
+  return heading('Конверсии','',{date:true})+'<div class="easter-conversion-controls">'+
+    conversionControls(comparison?.status)+easterEggs.oracle()+'</div><div id="conversion-results">'+
     (comparison?comparison.html:conversionTotals())+'</div>'+
     (comparison?'<h2 class="conversion-secondary">За всё время</h2>':'')+
     decisionSummary()+sourcesView();
@@ -3318,16 +3715,16 @@ function registry(){
   const create=isQueue||!canWrite()?'':'<a class="primary" href="#applications/new">Добавить отклик</a>';
   const title=heading(titles[view],'',{action:create});
   if(isQueue){
-    return title+groupFilterButtons(f.kind)+'<div class="page-grid queue-toolbar">'+search+count+'</div>'+
+    return title+groupFilterButtons(f.kind,easterEggs.catButton())+'<div class="page-grid queue-toolbar">'+search+count+'</div>'+
       '<details class="rules"><summary>Как формируется очередь</summary><ul><li>До начала диалога ориентир — два разных контакта на весь отклик. Учитываются люди по всем его вакансиям, включая контакты с игнором.</li><li>Пинг появляется через два календарных дня после предыдущего пинга. Если пингов не было, срок идёт от даты отклика у контакта без ответа.</li><li>После третьего пинга этому человеку напоминания прекращаются. Если у всех контактов стоит «игнор» и нет активного процесса, задача появляется только при пустых N и O во всех строках отклика.</li><li>Оффер и отказ закрывают напоминания по вакансии. При переписке напоминание относится к ведущему контакту с отправленным пингом. Контакт с отметкой «игнор» пропускается. На этапе скрининга, собеседования или финала автоматический срок пинга не назначается. При несовместимых отметках появляется «Уточнить статус».</li></ul></details>'+
-      '<div id="results" class="queue-results"></div>';
+      '<div class="critter-layout"><div id="results" class="queue-results"></div>'+easterEggs.catPanel()+'</div>';
   }
   const options=(values,current)=>Object.entries(values).map(([key,label])=>
     '<option value="'+key+'"'+(key===current?' selected':'')+'>'+label+'</option>').join('');
-  return title+'<div class="registry-toolbar">'+modeButtons+count+'</div><div class="page-grid registry-filters">'+search+
+  return title+'<div class="registry-toolbar">'+modeButtons+count+easterEggs.bingoButton()+'</div><div class="page-grid registry-filters">'+search+
     '<label><span>Статус</span><select id="kind">'+options(opts,f.kind)+'</select></label>'+
     '<label><span>Качество</span><select id="registry-quality">'+options({all:'Любое',yes:'Качественные',no:'Некачественные'},f.quality)+'</select></label>'+
-    '</div><div id="results" class="registry-results '+(applicationMode==='list'?'registry-list':'')+'"></div>';
+    '</div><div id="results" class="registry-results '+(applicationMode==='list'?'registry-list':'')+'"></div>'+easterEggs.bingo();
 }
 function render(){
   winterOverview.unmount();
@@ -3362,6 +3759,7 @@ function render(){
   if(view==='overview')winterOverview.mount($('#content'));
   if(view==='analytics')loadConversionHistory();
   if(view==='queue'||view==='applications')drawList();
+  easterEggs.mount($('#content'),view);
 }
 function cellLink(range){
   if(!/^[A-Z]{1,3}[1-9]\d{0,7}(?::[A-Z]{1,3}[1-9]\d{0,7})?$/.test(range))throw Error('Некорректный адрес ячейки.');
