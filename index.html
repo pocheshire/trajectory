@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-rs5/+8rD/m9OBm7UkRdx4nPU6Bnk/VdIRNPjfL10Z6M=' 'sha256-hPM21RH9VDOJu+a69le//8Q6HnRQGVR3hdjmvAd/xYs=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-y22z5hVa2WYdWSjTktzPmFBuWvQUPYZswxAPiEE4bH8=' 'sha256-AsyZJ/m3nTTvlAUwQZ7hmKFREMsC2BA8jZGyzUDoCp0=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -263,6 +263,21 @@ aside {gap: 8px 24px}
 .through-rates dt {min-block-size: 2lh; overflow-wrap: anywhere}
 .through-rates .through-proof {margin: 2px 0 0; font: 12px/1.4 system-ui,sans-serif; color: var(--muted)}
 .through-proof .metric-value {padding-inline: 0}
+.through-dates {display: flex; flex-wrap: wrap; gap: 2px var(--page-gutter)}
+.through-rates-period {grid-template-columns: repeat(6,minmax(0,1fr))}
+.through-rates-period .through-period-value {min-block-size: calc(1.1em + 34px); margin-top: 8px; line-height: 1.1}
+.through-period-value span, .through-period-value small, .through-rates-period .through-delta {
+  font: 12px/1.4 system-ui,sans-serif; color: var(--muted)
+}
+.through-period-value span, .through-period-value small {display: block}
+.through-rates-period .through-delta {border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px}
+.through-delta strong {color: var(--ink); white-space: nowrap}
+@media (max-width: 1050px) {
+  .through-rates-period {grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 16px}
+}
+@media (max-width: 520px) {
+  .through-rates-period {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
 .analytics-pair, .channels {margin: var(--page-gutter) 0}
 .analytics-pair.strategy {grid-template-columns: repeat(var(--page-columns), minmax(0, 1fr)); gap: var(--page-gutter)}
 .analytics-pair.strategy article:first-child {border-inline-start: 3px solid var(--accent)}
@@ -2011,33 +2026,49 @@ function conversionComparison(){
   const labels=pair.map(({stamp})=>stamp.slice(0,10).split('-').reverse().join('.')+' '+stamp.slice(11,16));
   const status=(before===after?'В доступной истории Google за этот период одна версия таблицы.':pair.some(snapshot=>snapshot.fromRevision)
     ? 'Сравнение включает версии из истории Google.' : 'Изменения между указанными снимками таблицы.')+historyStatus;
-  const throughRows=conversionRow('Всего откликов','applications',null,before,after)+
-    conversionRow('Контакты','contacts',null,before,after)+
-    stages.slice(2).map((label,index)=>conversionRow(label,metricKeys[index+2],'applications',before,after)).join('');
   const transitionRows=transitions.map(t=>conversionRow(t.label,t.to,t.from,before,after)).join('');
   return {
     status,
-    html:conversionTable('Сквозная конверсия',throughRows,labels)+
+    html:throughComparison(before,after,labels)+
       conversionTable('Конверсия между этапами',transitionRows,labels)
   };
 }
 
+function conversionValue(to,from,totals){
+  const result=metricTotal(to,totals);
+  if(!from)return {text:String(result),number:result};
+  const base=metricTotal(from,totals);
+  return {text:pct(result,base),fraction:result+' / '+base,number:base?100*result/base:null};
+}
+
+function conversionDelta(previous,current,rate){
+  if(previous===null||current===null)return '—';
+  const change=current-previous;
+  const amount=rate?Math.round(Math.abs(change)*10)/10:Math.abs(change);
+  const sign=amount?(change>0?'+':'−'):'';
+  return sign+(rate?percentFormat.format(amount)+' п. п.':amount);
+}
+
+function conversionFraction(value){
+  return value.fraction?'<small>'+value.fraction+'</small>':'';
+}
+
 function conversionRow(label,to,from,before,after){
-  const value=totals=>{
-    const result=metricTotal(to,totals);
-    if(!from)return {text:String(result),number:result};
-    const base=metricTotal(from,totals);
-    return {text:pct(result,base)+'<small>'+result+' / '+base+'</small>',number:base?100*result/base:null};
-  };
-  const previous=value(before), current=value(after);
-  let delta='—';
-  if(previous.number!==null&&current.number!==null){
-    const change=current.number-previous.number;
-    const amount=from?Math.round(Math.abs(change)*10)/10:Math.abs(change);
-    const sign=amount?(change>0?'+':'−'):'';
-    delta=sign+(from?percentFormat.format(amount)+' п. п.':amount);
-  }
-  return '<tr><th scope="row">'+label+'</th><td>'+previous.text+'</td><td>'+current.text+'</td><td>'+delta+'</td></tr>';
+  const previous=conversionValue(to,from,before), current=conversionValue(to,from,after);
+  return '<tr><th scope="row">'+label+'</th><td>'+previous.text+conversionFraction(previous)+'</td><td>'+
+    current.text+conversionFraction(current)+'</td><td>'+conversionDelta(previous.number,current.number,from)+'</td></tr>';
+}
+
+function throughComparison(before,after,[start,end]){
+  const values=[['Всего откликов','applications'],['Контакты','contacts'],
+    ...stages.slice(2).map((label,index)=>[label,metricKeys[index+2],'applications'])].map(([label,to,from])=>{
+    const previous=conversionValue(to,from,before), current=conversionValue(to,from,after);
+    const value=(label,entry)=>'<dd class="through-period-value"><span>'+label+'</span>'+entry.text+conversionFraction(entry)+'</dd>';
+    return '<div><dt>'+label+'</dt>'+value('До периода',previous)+value('С учётом периода',current)+
+      '<dd class="through-delta">Изменение <strong>'+conversionDelta(previous.number,current.number,from)+'</strong></dd></div>';
+  }).join('');
+  return throughPanel(values,'<p class="through-dates"><span>До периода · '+esc(start)+'</span>'+
+    '<span>С учётом периода · '+esc(end)+'</span></p>');
 }
 
 function conversionTable(title,rows,[start,end]){
@@ -2451,6 +2482,11 @@ function analysisFacts(){
     .sort((a,b)=>metricTotal(a.to)/metricTotal(a.from)-metricTotal(b.to)/metricTotal(b.from));
   return {weak:ratios[0],strong:ratios.at(-1)};
 }
+function throughPanel(values,comparisonDates=''){
+  return '<section class="card through-conversion" aria-labelledby="through-heading"><div class="card-head"><div>'+
+    '<h2 id="through-heading">Сквозная конверсия</h2><p>Отметки в таблице к общему числу откликов</p>'+comparisonDates+'</div></div>'+
+    '<dl class="through-rates'+(comparisonDates?' through-rates-period':'')+'">'+values+'</dl></section>';
+}
 function throughConversion(){
   const total=metricTotal('applications');
   const values = stages.slice(2).map((label, index) => {
@@ -2458,10 +2494,8 @@ function throughConversion(){
     return '<div><dt>'+label+'</dt><dd>'+pct(count,total)+'</dd><dd class="through-proof">'+
       metricButton(key,count+' '+plural(count,'отметка','отметки','отметок'),label+': отметки в таблице')+'</dd></div>';
   }).join('');
-  return '<section class="card through-conversion" aria-labelledby="through-heading"><div class="card-head"><div>'+
-    '<h2 id="through-heading">Сквозная конверсия</h2><p>Отметки в таблице к общему числу откликов</p></div></div>'+
-    '<dl class="through-rates"><div><dt>Всего откликов</dt><dd>'+total+'</dd><dd class="through-proof">'+
-    metricButton('applications','База расчёта','Отклики в базе расчёта')+'</dd></div>'+values+'</dl></section>';
+  return throughPanel('<div><dt>Всего откликов</dt><dd>'+total+'</dd><dd class="through-proof">'+
+    metricButton('applications','База расчёта','Отклики в базе расчёта')+'</dd></div>'+values);
 }
 function conversionTotals(){
   const {weak,strong}=analysisFacts();
