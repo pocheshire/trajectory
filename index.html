@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-JcHVmFBGU8ec74c7712oYVas22yvc3mENAH+H7ycOqA=' 'sha256-4p8LzJsx7mW/Fv3ARudaLVl0TAvNLxf4wHLTBTCFjEU=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-JcHVmFBGU8ec74c7712oYVas22yvc3mENAH+H7ycOqA=' 'sha256-3LQE2+tJv6V/j8VQnEEAitnBGxeb0BYPe/P15nrVXOo=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -432,7 +432,51 @@ aside {gap: 8px 24px}
 }
 
 .winter-art {bottom: 0}
-.winter-lights {top: 0}
+.winter-lights {
+  z-index: 0;
+  top: 0;
+  width: min(54%, 620px);
+  container-type: inline-size;
+}
+
+.winter-lights canvas {display: block; width: 100%; aspect-ratio: 20 / 3}
+
+.winter-bulb {
+  position: absolute;
+  top: var(--bulb-y);
+  left: var(--bulb-x);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: min(44px, 10%);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.winter-glow {
+  position: relative;
+  width: clamp(4px, 1.25cqw, 9px);
+  aspect-ratio: 2 / 3;
+  border-radius: 45% 45% 55% 55%;
+  background: radial-gradient(ellipse at 42% 42%, #fff5dc, var(--bulb-color) 70%);
+  box-shadow: 0 0 1.6cqw .38cqw color-mix(in srgb, var(--bulb-color), transparent 40%);
+}
+
+.winter-glow::before {
+  content: "";
+  position: absolute;
+  inset: -27% 18% 83%;
+  border-radius: 2px;
+  background: #8a6c58;
+}
+
+.winter-bulb:active .winter-glow {filter: brightness(1.3)}
+.winter-bulb .winter-particles {left: 50%; width: 4px; height: 4px}
 
 .winter-copy {
   padding: 28px clamp(20px, 3.5vw, 46px);
@@ -530,11 +574,14 @@ aside {gap: 8px 24px}
   .winter-overview .page-title {gap: 8px}
   .winter-art {width: min(88%, 450px); opacity: .72}
   .winter-lights {width: 57%; top: -3px}
+  .winter-bulb {width: min(44px, 20%)}
+  .winter-bulb:nth-of-type(even) {display: none}
 }
 
 @media (forced-colors: active) {
   .winter-overview .page-title h1 {color: CanvasText; background: Canvas}
-  .winter-art, .winter-lights {display: none}
+  .winter-art, .winter-lights canvas {visibility: hidden}
+  .winter-glow {background: ButtonText}
 }
 </style>
 <style>.offline [hidden]{display:none!important}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}.web-documents{margin:0 clamp(16px,4vw,48px) 28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.web-documents p{margin:0 0 8px;max-width:85ch}.web-documents details{margin:8px 0}.web-documents summary{cursor:pointer}.web-documents details p:first-of-type{margin-top:10px}</style></head>
@@ -2328,7 +2375,10 @@ function sourcesView(){
 const winterOverview = (() => {
   const width = 720;
   const height = 290;
+  const wireHeight = 108;
   const tau = 2 * Math.PI;
+  const cable = t => 13 + 210 * t * (1 - t) + 10 * t;
+  const lampColors = ['#ffc57d', '#ffdda3', '#edd0b8', '#ffd690', '#ffe4ba', '#ffc584', '#efc3b0', '#ffe4b9', '#ffc881'];
 
   function active(day) {
     const monthDay = day.slice(5);
@@ -2349,15 +2399,26 @@ const winterOverview = (() => {
     return 'Пусть в новом году будет больше разговоров, которые хочется продолжить.';
   }
 
+  function garlandMarkup() {
+    const bulbs = lampColors.map((color, i) => {
+      const x = (i + 1) * 10;
+      const y = ((cable(x / 100) + 14) / wireHeight * 100).toFixed(2);
+      return '<button type="button" class="winter-bulb" aria-label="Зажечь лампочку ' + (i + 1) +
+        '" style="--bulb-x:' + x + '%;--bulb-y:' + y + '%;--bulb-color:' + color + '">' +
+        '<span class="winter-glow" aria-hidden="true"></span><span class="winter-particles" aria-hidden="true"></span></button>';
+    }).join('');
+    return '<div class="winter-lights" role="group" aria-label="Гирлянда">' +
+      '<canvas aria-hidden="true"></canvas>' + bulbs + '</div>';
+  }
+
   function markup(title, weekly) {
     return '<div class="winter-overview"><canvas class="winter-art" aria-hidden="true"></canvas>' +
-      '<canvas class="winter-lights" aria-hidden="true"></canvas>' +
       '<div class="winter-copy">' + title +
       '<div class="winter-actions"><button type="button" class="button winter-spark" ' +
       'aria-expanded="false" aria-controls="winter-message"><span aria-hidden="true">✦</span>Поймать искру' +
       '<span class="winter-particles" aria-hidden="true"></span></button>' +
       '<div class="winter-message" id="winter-message" hidden><strong>Искра поймана!</strong><p>' + progress(weekly) +
-      '</p></div></div></div></div>';
+      '</p></div></div></div>' + garlandMarkup() + '</div>';
   }
 
   function canvasContext(canvas, canvasWidth, canvasHeight) {
@@ -2474,38 +2535,25 @@ const winterOverview = (() => {
     }
   }
 
-  function garland(canvas) {
-    const context = canvasContext(canvas, width, 108);
+  function drawWire(canvas) {
+    const context = canvasContext(canvas, width, wireHeight);
     if (!context) return;
-    const cable = t => 13 + 210 * t * (1 - t) + 10 * t;
     const wire = Array.from({length: 51}, (_, i) => [i * width / 50, cable(i / 50)]);
     path(context, wire, {stroke: '#0a0a0b', weight: 4});
     path(context, wire, {stroke: '#aa8260', weight: 1.25});
-    const colors = ['#ffc57d', '#ffdda3', '#edd0b8', '#ffd690', '#ffe4ba', '#ffc584', '#efc3b0', '#ffe4b9', '#ffc881'];
-    colors.forEach((color, i) => {
-      const t = (i + 1) / (colors.length + 1);
-      context.save();
-      context.translate(t * width, cable(t));
-      context.rotate((t - 0.5) * 0.54);
-      const glow = context.createRadialGradient(0, 14, 1, 0, 14, 25);
-      glow.addColorStop(0, color + '88');
-      glow.addColorStop(0.35, color + '43');
-      glow.addColorStop(1, color + '00');
-      dot(context, 0, 14, 25, glow);
-      path(context, [[0, -1], [0, 6]], {stroke: '#8a6c58', weight: 2});
-      context.fillStyle = '#7b6253';
-      context.fillRect(-3, 5, 6, 4);
-      context.beginPath();
-      context.moveTo(-2.6, 8);
-      context.bezierCurveTo(-3.4, 12, -6.5, 16, -3.2, 20.2);
-      context.bezierCurveTo(-1.6, 22.8, 1.8, 22.8, 3.2, 20.2);
-      context.bezierCurveTo(6.5, 16, 3.4, 12, 2.6, 8);
-      context.closePath();
-      context.fillStyle = color;
-      context.fill();
-      path(context, [[-0.8, 11], [-1.6, 17]], {stroke: '#fff3d8'});
-      context.restore();
-    });
+  }
+
+  function stopEffects(...elements) {
+    elements.forEach(element => element.getAnimations().forEach(animation => animation.cancel()));
+  }
+
+  function flash(light, particles) {
+    stopEffects(light, particles);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    light.animate([{filter: 'brightness(1)'}, {filter: 'brightness(1.75)', offset: 0.23},
+      {filter: 'brightness(1)'}], {duration: 1050, easing: 'ease-out'});
+    particles.animate([{opacity: 0, scale: 0.3}, {opacity: 1, offset: 0.24}, {opacity: 0, scale: 1.65}],
+      {duration: 650, easing: 'ease-out'});
   }
 
   function mount(container) {
@@ -2514,21 +2562,19 @@ const winterOverview = (() => {
     const button = banner.querySelector('.winter-spark');
     const note = banner.querySelector('.winter-message');
     const lights = banner.querySelector('.winter-lights');
-    const particles = banner.querySelector('.winter-particles');
+    const particles = button.querySelector('.winter-particles');
     poster(banner.querySelector('.winter-art'));
-    garland(lights);
+    drawWire(lights.querySelector('canvas'));
+    lights.addEventListener('click', event => {
+      const bulb = event.target.closest('.winter-bulb');
+      if (bulb) flash(bulb.querySelector('.winter-glow'), bulb.querySelector('.winter-particles'));
+    });
 
     function show(open) {
       button.setAttribute('aria-expanded', String(open));
       note.hidden = !open;
-      lights.getAnimations().forEach(animation => animation.cancel());
-      particles.getAnimations().forEach(animation => animation.cancel());
-      if (open && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        lights.animate([{filter: 'brightness(1)'}, {filter: 'brightness(1.75)', offset: 0.23},
-          {filter: 'brightness(1)'}], {duration: 1050, easing: 'ease-out'});
-        particles.animate([{opacity: 0, scale: 0.3}, {opacity: 1, offset: 0.24}, {opacity: 0, scale: 1.65}],
-          {duration: 650, easing: 'ease-out'});
-      }
+      if (open) flash(lights, particles);
+      else stopEffects(lights, particles);
     }
 
     button.addEventListener('click', () => show(note.hidden));
