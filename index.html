@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="52ddb8f5b3d3cb63a50e6d20eeb39a6747e8c0dfd7547c2d8dbdb2f763c5f851">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-bYU5YiyfBC7KGgHwALMWpZt9G3dmlSy0jmuXIiVFsU4=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-NiaHThbBC4eZTDI9+0blsVeBcbpOGLYk2c7C7sG1RTw=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-m/mqot9/4ojn9X1TWBjitR3LuFfscreKENjrF8xkZro=' 'sha256-f4jOY/Mgo5s4KO7Mk/2AUF5/t+tXuNhffouWKAst7hw=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-bYU5YiyfBC7KGgHwALMWpZt9G3dmlSy0jmuXIiVFsU4=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-NiaHThbBC4eZTDI9+0blsVeBcbpOGLYk2c7C7sG1RTw=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-5FkIHYEx8dUnt0YiVVGOUwoh8f5qfHpshSOldd/qrPM=' 'sha256-f4jOY/Mgo5s4KO7Mk/2AUF5/t+tXuNhffouWKAst7hw=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -936,23 +936,42 @@ aside {gap: 8px 24px}
 .easter-toast {
   --toast-tint:#b2814c;
   position:fixed; z-index:6; inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;
-  width:min(340px,calc(100% - 28px)); pointer-events:none; opacity:0;
-  display:grid; grid-template-columns:37px minmax(0,1fr); align-items:center; gap:11px;
-  padding:12px; border:1px solid color-mix(in srgb,var(--toast-tint) 62%,#211c24); border-radius:12px; color:#f8efe2;
-  background:linear-gradient(125deg,color-mix(in srgb,var(--toast-tint) 26%,#211c24),#211c24); box-shadow:0 10px 24px #0008;
+  width:min(352px,calc(100% - 28px)); pointer-events:none;
 }
-.easter-toast[data-kind] { opacity:1; }
+.easter-toast-card {
+  position:relative; display:grid; grid-template-columns:40px minmax(0,1fr); align-items:center; gap:12px;
+  padding:13px 15px; border:1px solid color-mix(in srgb,var(--toast-tint) 65%,#211c24);
+  border-inline-start:3px solid var(--toast-tint); border-radius:12px; color:#f8efe2;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--toast-tint) 33%,#211c24),#211c24);
+  box-shadow:0 10px 28px #000a;
+}
 .easter-toast[data-kind=queue] { --toast-tint:#79ab96; }
 .easter-toast[data-kind=period] { --toast-tint:#a485ce; }
 .easter-toast[data-kind=quality] { --toast-tint:#c78ba1; }
 .easter-toast-mark {
-  display:grid; place-items:center; width:37px; height:37px; border:1px solid #ffffff36;
+  display:grid; place-items:center; width:40px; height:40px; border:1px solid #ffffff4d;
   border-radius:8px; color:#ffdfaa; background:#fff1cf13; font-size:19px;
 }
-.easter-toast strong { display:block; font-size:13px; }
+.easter-toast strong { display:block; font-size:15px; }
 .easter-toast p { margin:2px 0 0; font-size:13px; line-height:1.35; }
+.easter-toast-card:has(.easter-toast-sparks) { border-top-color:#e6b477; }
+.easter-toast-sparks {
+  position:absolute; width:46px; height:22px; inset:-10px 10px auto auto;
+  color:#ffe0a2; text-shadow:0 0 8px #f8c679b3; line-height:1;
+}
+.easter-toast-sparks::before { content:'✦'; position:absolute; right:22px; bottom:0; font-size:17px; }
+.easter-toast-sparks::after { content:'❄'; position:absolute; right:0; top:0; color:#e7f8ff; font-size:21px; }
 @media (prefers-reduced-motion:no-preference) {
-  .easter-toast { transition:opacity .2s ease-out; }
+  .easter-toast-card { animation:easter-toast-arrive .36s cubic-bezier(.2,.8,.25,1.15); }
+  .easter-toast-sparks { animation:easter-toast-spark .95s ease-out both; }
+  @keyframes easter-toast-arrive {
+    from { opacity:0; transform:translateY(14px) scale(.97); }
+  }
+  @keyframes easter-toast-spark {
+    from { opacity:0; transform:translateY(9px) scale(.6); }
+    40% { opacity:1; transform:translateY(-3px) scale(1.05); }
+    to { opacity:0; transform:translateY(-13px) scale(.85); }
+  }
 }
 </style>
 <style>.offline [hidden]{display:none!important}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}.web-documents{margin:0 clamp(16px,4vw,48px) 28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.web-documents p{margin:0 0 8px;max-width:85ch}.web-documents details{margin:8px 0}.web-documents summary{cursor:pointer}.web-documents details p:first-of-type{margin-top:10px}</style></head>
@@ -3160,9 +3179,11 @@ const easterEggs = (() => {
   function reveal(kind) {
     const toast = document.getElementById('easter-toast');
     const [mark, title, copy] = surprises[kind];
+    const sparks = winterOverview.active(calendarDay()) ? '<span class="easter-toast-sparks" aria-hidden="true"></span>' : '';
     clearTimeout(toastTimer);
-    toast.innerHTML = '<span class="easter-toast-mark" aria-hidden="true">' + mark +
-      '</span><div><strong>' + title + '</strong><p>' + copy + '</p></div>';
+    toast.innerHTML = '<div class="easter-toast-card">' + sparks +
+      '<span class="easter-toast-mark" aria-hidden="true">' + mark +
+      '</span><div><strong>' + title + '</strong><p>' + copy + '</p></div></div>';
     toast.dataset.kind = kind;
     toastTimer = setTimeout(dismiss, 4600);
   }
