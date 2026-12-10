@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-CBhb0o2Ur0ph+Uuby5qjQa8LDNPw6NgP7zEToyN/MY8=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-vDWiMIxSu4Y3Zi3YFFyQQ1V6wHZ+5htBziO2gcV8a8c=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -417,11 +417,11 @@ aside {gap: 8px 24px}
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: 284px;
+  min-height: 320px;
   margin-bottom: var(--page-section);
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: linear-gradient(110deg, #191819, #101011 60%, #1b191b);
+  background: radial-gradient(ellipse at 70% 55%, #262021 2%, #181517 63%, #100e10);
   overflow: hidden;
 }
 
@@ -434,15 +434,30 @@ aside {gap: 8px 24px}
   pointer-events: none;
 }
 
-.winter-art {bottom: 0}
+.winter-art {inset: 0; width: 100%; height: 100%}
 .winter-lights {
   z-index: 0;
-  top: 0;
-  width: min(54%, 620px);
+  top: -11px;
+  width: min(68%, 860px);
   container-type: inline-size;
 }
 
 .winter-lights canvas {display: block; width: 100%; aspect-ratio: 20 / 3}
+
+.winter-lights::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  right: 12%;
+  width: 37px;
+  height: 13px;
+  transform: rotate(-13deg);
+  background: #c9ae8caa;
+  box-shadow: inset 0 3px #ebd8b63d, inset 0 -3px #997b604f;
+  clip-path: polygon(3% 0, 100% 7%, 96% 26%, 100% 39%, 96% 51%, 100% 66%, 98% 97%, 0 100%, 3% 73%, 0 54%, 4% 29%);
+}
+
+.winter-bulb:nth-of-type(7) .winter-glow {--bulb-color: #ff86b1}
 
 .winter-bulb {
   position: absolute;
@@ -508,6 +523,42 @@ aside {gap: 8px 24px}
   text-wrap: balance;
 }
 
+.winter-overview .page-title .winter-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  background: none;
+  clip-path: none;
+  transform: none;
+  font: 900 clamp(36px, 4.4vw, 62px)/.93 system-ui, sans-serif;
+  letter-spacing: -.075em;
+}
+
+.winter-word {
+  display: block;
+  padding: .08em .25em .11em .13em;
+  transform: rotate(-4deg);
+  background: #efddbd;
+  clip-path: polygon(0 11%, 18% 9%, 37% 3%, 49% 5%, 72% 2%, 94% 0, 100% 16%, 97% 88%, 75% 90%, 67% 95%, 44% 95%, 25% 98%, 2% 100%);
+}
+
+.winter-word + .winter-word {
+  margin: -3px 0 0 1.4em;
+  transform: rotate(3deg);
+  background: #d2baab;
+  clip-path: polygon(0 8%, 15% 2%, 37% 5%, 60% 0, 98% 4%, 100% 87%, 85% 96%, 63% 94%, 48% 100%, 24% 94%, 3% 96%);
+}
+
+.winter-word b {display: block; font-weight: inherit}
+@supports (background-clip: text) {
+  .winter-word b {
+    color: transparent;
+    background: #21171c var(--winter-print, none) 0 0 / 78px 52px;
+    background-clip: text;
+  }
+}
+
 .winter-overview .date-label {
   padding-bottom: 0;
   color: var(--muted);
@@ -522,9 +573,11 @@ aside {gap: 8px 24px}
   position: relative;
   padding: 9px 13px;
   min-height: 44px;
-  background: var(--surface);
+  background: #251b23;
+  border-color: #825266;
   color: var(--ink);
   white-space: nowrap;
+  transform: rotate(-2.2deg);
 }
 
 .winter-spark span {
@@ -548,6 +601,31 @@ aside {gap: 8px 24px}
   pointer-events: none;
 }
 
+.winter-mark {
+  position: absolute;
+  right: 9%;
+  bottom: 23px;
+  color: #ffb1ce;
+  font: italic 24px/1 Georgia, serif;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.winter-contact .winter-mark {
+  padding: 5px 10px 6px;
+  border: 2px solid #e3bc83;
+  border-radius: 2px;
+  background: #261d23;
+  color: #f8d7a2;
+  font: 800 17px/1 system-ui, sans-serif;
+  letter-spacing: .075em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .winter-contact .winter-mark {animation: winter-stamp .34s cubic-bezier(.15,.83,.4,1.15) both}
+  @keyframes winter-stamp {from {opacity: 0; transform: rotate(-15deg) scale(1.3)}}
+}
+
 .winter-message {
   position: fixed;
   z-index: 2;
@@ -555,15 +633,15 @@ aside {gap: 8px 24px}
   margin: 0;
   max-width: min(36ch, calc(100vw - 56px));
   padding: 7px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid #ae8979;
   border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
+  background: #f2dfbe;
+  color: #271c23;
   box-shadow: 0 8px 24px #0008;
   font-size: 13px;
 }
 
-.winter-message p {color: var(--muted)}
+.winter-message p {color: #503840}
 
 @supports (position-area: inline-end) {
   .winter-message:popover-open {
@@ -579,26 +657,39 @@ aside {gap: 8px 24px}
       position-try-fallbacks: flip-block;
     }
   }
+
+  @media (min-width: 380px) and (max-width: 720px) {
+    .winter-overview:has(.winter-title) .winter-message:popover-open {
+      position-area: inline-end;
+      position-try-fallbacks: block-start span-inline-end;
+      max-width: calc(100vw - 211px);
+    }
+  }
 }
 
 @media (max-width: 720px) {
   .winter-overview {
     align-items: start;
-    min-height: 240px;
+    min-height: 292px;
   }
 
-  .winter-copy {padding: 36px 15px 20px}
+  .winter-copy {padding: 43px 15px 15px}
   .winter-overview .page-title h1 {font-size: clamp(29px, 7.7vw, 52px)}
-  .winter-overview .page-title {gap: 8px}
-  .winter-art {width: min(88%, 450px); opacity: .72}
-  .winter-lights {width: 57%; top: -3px}
+  .winter-overview .page-title .winter-title {font-size: clamp(34px, 10.8vw, 52px)}
+  .winter-overview .page-title {gap: 12px}
+  .winter-lights {width: 73%; top: -4px}
+  .winter-lights::after {width: 21px; height: 7px; top: 35%}
   .winter-bulb {width: min(44px, 20%)}
   .winter-bulb:nth-of-type(even) {display: none}
+  .winter-mark {right: 6%; bottom: 16px; font-size: 15px}
+  .winter-contact .winter-mark {font-size: 11px; padding: 4px 6px}
 }
 
 @media (forced-colors: active) {
   .winter-overview .page-title h1 {color: CanvasText; background: Canvas}
-  .winter-art, .winter-lights canvas {visibility: hidden}
+  .winter-word {background: Canvas}
+  .winter-word b {color: CanvasText; background: none}
+  .winter-art, .winter-mark, .winter-lights canvas, .winter-lights::after {visibility: hidden}
   .winter-glow {background: ButtonText}
 }
 </style>
@@ -2396,12 +2487,14 @@ function sourcesView(){
 
 const winterOverview = (() => {
   const width = 720;
-  const height = 290;
   const wireHeight = 108;
   const tau = 2 * Math.PI;
   const cable = t => 13 + 210 * t * (1 - t) + 10 * t;
   const lampColors = ['#ffc57d', '#ffdda3', '#edd0b8', '#ffd690', '#ffe4ba', '#ffc584', '#efc3b0', '#ffe4b9', '#ffc881'];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const waveStep = 100;
+  let printInk;
+  let cleanup;
 
   function active(day) {
     const monthDay = day.slice(5);
@@ -2441,7 +2534,8 @@ const winterOverview = (() => {
       'aria-expanded="false" aria-controls="winter-message"><span aria-hidden="true">✦</span>Поймать искру' +
       '<span class="winter-particles" aria-hidden="true"></span></button>' +
       '<div class="winter-message" id="winter-message" popover role="status"><strong>Искра поймана!</strong><p>' +
-      progress(weekly) + '</p></div></div>' + garlandMarkup() + '</div>';
+      progress(weekly) + '</p></div></div>' + garlandMarkup() +
+      '<span class="winter-mark" aria-hidden="true">на связи?</span></div>';
   }
 
   function canvasContext(canvas, canvasWidth, canvasHeight) {
@@ -2471,18 +2565,11 @@ const winterOverview = (() => {
     }
   }
 
-  function dot(context, x, y, radius, fill, stroke) {
+  function dot(context, x, y, radius, fill) {
     context.beginPath();
     context.arc(x, y, radius, 0, tau);
-    if (fill) {
-      context.fillStyle = fill;
-      context.fill();
-    }
-    if (stroke) {
-      context.strokeStyle = stroke;
-      context.lineWidth = 0.9;
-      context.stroke();
-    }
+    context.fillStyle = fill;
+    context.fill();
   }
 
   function snowflake(context, x, y, radius, angle) {
@@ -2498,63 +2585,120 @@ const winterOverview = (() => {
     context.restore();
   }
 
-  function poster(canvas) {
-    const context = canvasContext(canvas, width, height);
-    if (!context) return;
+  function randomFrom(seed) {
+    return () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) | 0;
+      return (seed >>> 0) / 4294967296;
+    };
+  }
 
+  function grain(context, x, y, width, height, amount, random, dark, light) {
+    for (let i = 0; i < amount; i++) {
+      context.fillStyle = i % 3 ? dark : light;
+      context.fillRect(x + random() * width, y + random() * height, .25 + random() * 1.8, .22 + random() * 1.4);
+    }
+  }
+
+  function titleInk() {
+    if (printInk) return printInk;
+    const canvas = document.createElement('canvas');
+    const context = canvasContext(canvas, 144, 96);
+    if (!context) return '';
+    context.fillStyle = '#21171c';
+    context.fillRect(0, 0, 144, 96);
+    grain(context, 0, 0, 144, 96, 720, randomFrom(405), '#ebd7b977', '#eaddc1ba');
+    printInk = 'url("' + canvas.toDataURL() + '")';
+    return printInk;
+  }
+
+  function paper(context, points, fill, edge, halftone, random) {
+    const torn = points.flatMap(([x, y], i) => {
+      const [endX, endY] = points[(i + 1) % points.length];
+      const count = Math.max(2, Math.round(Math.hypot(endX - x, endY - y) / 13));
+      return Array.from({length: count}, (_, step) => [
+        x + (endX - x) * step / count + (random() - .5) * 5,
+        y + (endY - y) * step / count + (random() - .5) * 5
+      ]);
+    });
+    const xs = points.map(([x]) => x);
+    const ys = points.map(([, y]) => y);
+    const x = Math.min(...xs), y = Math.min(...ys);
+    const width = Math.max(...xs) - x, height = Math.max(...ys) - y;
     context.save();
-    context.translate(485, 153);
-    context.rotate(-0.15);
-    const paper = [[-131, -78], [-69, -107], [61, -99], [151, -77], [182, -22],
-      [158, 109], [-98, 119], [-156, 63]];
-    path(context, paper, {fill: '#252327', closed: true});
+    path(context, torn, {fill, stroke: edge, weight: 1.6, closed: true});
     context.clip();
-    for (let x = -155; x <= 182; x += 6) {
-      for (let y = -106; y <= 119; y += 6) {
-        const radius = 0.8 + (x + 155) / 300 + 0.4 * Math.sin(x + y);
-        dot(context, x + Math.sin(y) * 2, y, radius, '#555055');
+    if (halftone) {
+      for (let column = x; column < x + width; column += 6.5) {
+        for (let row = y; row < y + height; row += 6.5) {
+          const radius = Math.max(.35, 1.1 + 1.3 * Math.sin((column + row) / 86));
+          dot(context, column, row, radius, halftone);
+        }
       }
     }
+    grain(context, x, y, width, height, Math.floor(width * height / 33), random, '#10090f63', '#eddfc566');
     context.restore();
+  }
+
+  function sparkle(context, x, y, radius, fill) {
+    const points = Array.from({length: 8}, (_, i) => {
+      const angle = i * Math.PI / 4 + .17;
+      const length = i % 2 ? radius * .23 : radius;
+      return [x + Math.cos(angle) * length, y + Math.sin(angle) * length];
+    });
+    path(context, points, {fill, closed: true});
+  }
+
+  function poster(canvas, width, height, contact) {
+    if (!width || !height) return;
+    const context = canvasContext(canvas, width, height);
+    if (!context) return;
+    const random = randomFrom(935);
+    const mobile = width < 690;
+
+    grain(context, 0, 0, width, height, Math.floor(width * height / 28), random, '#0604084a', '#d7af9b20');
+    if (!mobile) {
+      paper(context, [[-37, 0], [138, -24], [98, 22], [52, 37], [-29, 30]],
+        '#282120', '#665444', '#9c7d52a8', random);
+      paper(context, [[-26, height - 50], [59, height - 31], [91, height + 11], [-26, height + 10]],
+        '#302526', '#5c4847', '#1b1519', random);
+    }
+
+    context.translate(width * (mobile ? .80 : .78), height * (mobile ? .72 : .51));
+    const scale = mobile ? .45 : Math.min(1.02, width / 1150);
+    context.scale(scale, scale);
+    paper(context, [[-201, -57], [-128, -104], [9, -121], [188, -104], [261, -34], [224, 129], [35, 145], [-167, 108]],
+      '#312829', '#786254', '#4f3d37', random);
+    paper(context, [[-111, -112], [-52, -140], [126, -117], [212, -51], [193, 101], [93, 137], [-75, 106], [-122, 34]],
+      '#544442', '#b69a79', '#1a1518bb', random);
+    paper(context, [[119, -92], [210, -80], [272, -57], [245, 70], [198, 109], [140, 69]],
+      '#683247', '#ae5776a6', '#24141d99', random);
 
     context.save();
-    context.translate(369, 119);
-    context.rotate(-0.22);
-    path(context, [[-63, -51], [-27, -72], [32, -66], [61, -28], [59, 38], [21, 64], [-45, 54], [-68, 11]],
-      {fill: '#77716b', stroke: '#171619', weight: 3, closed: true});
-    dot(context, 0, 0, 42, '#1c1a1e');
-    [32, 24, 16].forEach(radius => dot(context, 0, 0, radius, null, '#696163'));
-    dot(context, 0, 0, 8, '#d6a86a');
-    dot(context, 0, 0, 2, '#1c1a1e');
-    context.restore();
-
-    context.save();
-    context.translate(482, 150);
-    context.rotate(-0.27);
-    const sticker = [[0, -72], [22, -42], [64, -40], [52, -7], [74, 22], [36, 34],
-      [17, 72], [-13, 51], [-49, 63], [-55, 29], [-78, 4], [-52, -21], [-53, -56], [-24, -45]];
-    path(context, sticker, {fill: '#d8a860', stroke: '#171619', weight: 4, closed: true});
-    path(context, sticker.map(([x, y]) => [x * 0.88, y * 0.88]),
-      {stroke: '#76562f', weight: 1.1, closed: true});
-    path(context, [[-23, 24], [20, -23], [-5, -23]], {stroke: '#242024', weight: 7});
-    path(context, [[20, -23], [20, 2]], {stroke: '#242024', weight: 7});
+    const stickerX = mobile ? -255 : -42, stickerY = mobile ? 74 : 14;
+    context.translate(stickerX, stickerY);
+    context.rotate(contact ? -.14 : -.31);
+    paper(context, [[-71, -54], [54, -56], [78, -27], [68, 47], [-59, 54], [-76, 15]],
+      '#e3c698', '#f2dcbc', null, random);
+    path(context, [[-26, 23], [22, -23], [-2, -24]], {stroke: '#251b1e', weight: 8});
+    path(context, [[22, -23], [23, 3]], {stroke: '#251b1e', weight: 8});
     context.restore();
 
     context.beginPath();
-    context.moveTo(219, 224);
-    context.bezierCurveTo(308, 293, 457, 244, 512, 189);
-    context.bezierCurveTo(561, 140, 591, 101, 690, 114);
-    context.strokeStyle = '#d7c8b68c';
-    context.lineWidth = 1.6;
+    context.moveTo(-217, 82);
+    context.bezierCurveTo(-128, 120, -32, 102, 24, 53);
+    context.bezierCurveTo(57, 21, 115, -26, 203, -43);
+    context.strokeStyle = '#dfa3b988';
+    context.lineWidth = 2;
     context.stroke();
-    snowflake(context, 263, 140, 14, 0.13);
-    snowflake(context, 609, 186, 12, 0.41);
-    snowflake(context, 561, 243, 8, 0.28);
-    snowflake(context, 665, 141, 6, 0.28);
-    for (let i = 0; i < 42; i++) {
-      const x = 200 + (i * 331) % 502;
-      const y = 33 + (i * 137 + i * i) % 236;
-      dot(context, x, y, 0.6 + i % 4 * 0.32, i % 5 ? '#e5dbce55' : '#f8ead9bd');
+    [[-145, -69, 17], [-130, 58, 8], [143, 44, 12], [113, -60, 14], [218, -4, 8]]
+      .forEach(([x, y, radius]) => sparkle(context, x, y, radius, '#f3d7ae'));
+    snowflake(context, 66, 104, 8, .41);
+    if (contact) {
+      for (let i = 0; i < 18; i++) {
+        const angle = i * tau / 18, distance = 64 + i % 5 * 15;
+        sparkle(context, stickerX + Math.cos(angle) * distance, stickerY + Math.sin(angle) * distance * .78,
+          3 + i % 4 * 2, i % 3 ? '#ffd286' : '#ff8cb8');
+      }
     }
   }
 
@@ -2583,14 +2727,36 @@ const winterOverview = (() => {
   function mount(container) {
     const banner = container.querySelector('.winter-overview');
     if (!banner) return;
+    const title = banner.querySelector('h1');
+    if (title.textContent === 'Обзор поиска') {
+      title.classList.add('winter-title');
+      title.innerHTML = '<span class="winter-word"><b>Обзор</b></span> <span class="winter-word"><b>поиска</b></span>';
+      title.style.setProperty('--winter-print', titleInk());
+    }
+
     const button = banner.querySelector('.winter-spark');
     const note = banner.querySelector('.winter-message');
     const lights = banner.querySelector('.winter-lights');
     const particles = button.querySelector('.winter-particles');
     const bulbs = Array.from(lights.querySelectorAll('.winter-glow'));
+    const art = banner.querySelector('.winter-art');
+    const mark = banner.querySelector('.winter-mark');
     const nativePopover = typeof note.showPopover === 'function';
-    poster(banner.querySelector('.winter-art'));
+    const visibleBulbs = () => bulbs.filter(light => light.getClientRects().length);
+    let contact = false;
+    let stampTimer;
+    const paint = () => poster(art, banner.clientWidth, banner.clientHeight, contact);
+    const resize = new ResizeObserver(paint);
+    resize.observe(banner);
+    paint();
     drawWire(lights.querySelector('canvas'));
+
+    cleanup = () => {
+      resize.disconnect();
+      clearTimeout(stampTimer);
+      stopEffects(particles, ...bulbs);
+    };
+
     lights.addEventListener('click', event => {
       const bulb = event.target.closest('.winter-bulb');
       if (!bulb || reducedMotion.matches) return;
@@ -2600,21 +2766,38 @@ const winterOverview = (() => {
       scatter(sparks);
     });
 
+    function setContact(on) {
+      if (contact === on) return;
+      contact = on;
+      banner.classList.toggle('winter-contact', on);
+      mark.textContent = on ? 'ЕСТЬ КОНТАКТ!' : 'на связи?';
+      paint();
+    }
+
+    function messageChanged(open) {
+      button.ariaExpanded = String(open);
+      clearTimeout(stampTimer);
+      setContact(false);
+      if (!open) return;
+      if (reducedMotion.matches) setContact(true);
+      else stampTimer = setTimeout(() => setContact(true), visibleBulbs().length * waveStep);
+    }
+
     function showFallback(open) {
       if (nativePopover) return;
-      button.ariaExpanded = String(open);
       note.hidden = !open;
+      messageChanged(open);
     }
 
     showFallback(false);
     note.addEventListener('beforetoggle', event => {
-      button.ariaExpanded = String(event.newState === 'open');
+      messageChanged(event.newState === 'open');
     });
     button.addEventListener('click', () => {
       showFallback(note.hidden);
       stopEffects(particles, ...bulbs);
       if (reducedMotion.matches) return;
-      bulbs.filter(light => light.getClientRects().length).forEach((light, index) => glow(light, 440, index * 100));
+      visibleBulbs().forEach((light, index) => glow(light, 440, index * waveStep));
       scatter(particles);
     });
     banner.addEventListener('keydown', event => {
@@ -2624,7 +2807,12 @@ const winterOverview = (() => {
     });
   }
 
-  return {active, markup, mount};
+  function unmount() {
+    cleanup?.();
+    cleanup = undefined;
+  }
+
+  return {active, markup, mount, unmount};
 })();
 </script>
 <script>'use strict';
@@ -3142,6 +3330,7 @@ function registry(){
     '</div><div id="results" class="registry-results '+(applicationMode==='list'?'registry-list':'')+'"></div>';
 }
 function render(){
+  winterOverview.unmount();
   if(view==='newApplication'&&data&&!canWrite())view='applications';
   document.querySelectorAll('[data-view]').forEach(b=>{
     const selected=b.dataset.view===((view==='detail'||view==='newApplication')?'applications':view);
