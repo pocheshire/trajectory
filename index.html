@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-66D12sKlXbGpmEenPeeIzICC8poqjzh6K8kciS7yqII=' 'sha256-3LQE2+tJv6V/j8VQnEEAitnBGxeb0BYPe/P15nrVXOo=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-vasWZYTT6yXDysI5lzXk5lY58c1wcoPizK/IhJFbofg=' 'sha256-s7yi/8XWmKk69LlAScQh1D+qG08DTkFS7S3o6sbiDVA=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -37,6 +37,7 @@
   --line:#433941;
   --control-line:#837780;
   --chart-secondary:#AAA0A7;
+  --success:#93D9A5;
   --warning:#F0CC9F;
   --danger:#F2ABA6;
   --display:Georgia,"Times New Roman",serif;
@@ -274,6 +275,8 @@ aside {gap: 8px 24px}
 .through-period-value small {display: block}
 .through-rates-period .through-delta {border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px}
 .through-delta strong {color: var(--ink); white-space: nowrap}
+.through-delta[data-direction="positive"] strong {color: var(--success)}
+.through-delta[data-direction="negative"] strong {color: var(--danger)}
 @media (max-width: 1050px) {
   .through-rates-period {grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 16px}
 }
@@ -2240,10 +2243,12 @@ function throughComparison(before,after,[start,end]){
   const values=[['Всего откликов','applications'],['Контакты','contacts'],
     ...stages.slice(2).map((label,index)=>[label,metricKeys[index+2],'applications'])].map(([label,to,from])=>{
     const previous=conversionValue(to,from,before), current=conversionValue(to,from,after);
+    const delta=conversionDelta(previous.number,current.number,from);
+    const direction=delta.startsWith('+')?'positive':delta.startsWith('−')?'negative':'neutral';
     const value=(description,entry)=>'<dd class="through-period-value" aria-describedby="'+description+'">'+
       entry.text+conversionFraction(entry)+'</dd>';
     return '<div><dt>'+label+'</dt>'+value('through-before',previous)+value('through-after',current)+
-      '<dd class="through-delta"><strong>'+conversionDelta(previous.number,current.number,from)+'</strong></dd></div>';
+      '<dd class="through-delta" data-direction="'+direction+'"><strong>'+delta+'</strong></dd></div>';
   }).join('');
   return throughPanel(values,'<p class="through-dates"><span id="through-before">До периода · '+esc(start)+'</span>'+
     '<span id="through-after">С учётом периода · '+esc(end)+'</span></p>');
@@ -2379,6 +2384,7 @@ const winterOverview = (() => {
   const tau = 2 * Math.PI;
   const cable = t => 13 + 210 * t * (1 - t) + 10 * t;
   const lampColors = ['#ffc57d', '#ffdda3', '#edd0b8', '#ffd690', '#ffe4ba', '#ffc584', '#efc3b0', '#ffe4b9', '#ffc881'];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function active(day) {
     const monthDay = day.slice(5);
@@ -2547,12 +2553,13 @@ const winterOverview = (() => {
     elements.forEach(element => element.getAnimations().forEach(animation => animation.cancel()));
   }
 
-  function flash(light, particles) {
-    stopEffects(light, particles);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    light.animate([{filter: 'brightness(1)'}, {filter: 'brightness(1.75)', offset: 0.23},
-      {filter: 'brightness(1)'}], {duration: 1050, easing: 'ease-out'});
-    particles.animate([{opacity: 0, scale: 0.3}, {opacity: 1, offset: 0.24}, {opacity: 0, scale: 1.65}],
+  function glow(light, duration, delay = 0) {
+    light.animate([{filter: 'brightness(1.75)', offset: 0.23}],
+      {duration, delay, easing: 'ease-out'});
+  }
+
+  function scatter(particles) {
+    particles.animate({opacity: [0, 1, 0], scale: [0.3, 1, 1.65], offset: [0, 0.24, 1]},
       {duration: 650, easing: 'ease-out'});
   }
 
@@ -2563,26 +2570,32 @@ const winterOverview = (() => {
     const note = banner.querySelector('.winter-message');
     const lights = banner.querySelector('.winter-lights');
     const particles = button.querySelector('.winter-particles');
+    const bulbs = Array.from(lights.querySelectorAll('.winter-glow'));
     poster(banner.querySelector('.winter-art'));
     drawWire(lights.querySelector('canvas'));
     lights.addEventListener('click', event => {
       const bulb = event.target.closest('.winter-bulb');
-      if (bulb) flash(bulb.querySelector('.winter-glow'), bulb.querySelector('.winter-particles'));
+      if (!bulb || reducedMotion.matches) return;
+      const [light, sparks] = bulb.children;
+      stopEffects(light, sparks);
+      glow(light, 1050);
+      scatter(sparks);
     });
 
-    function show(open) {
-      button.setAttribute('aria-expanded', String(open));
+    function show(open, play = false) {
+      button.ariaExpanded = String(open);
       note.hidden = !open;
-      if (open) flash(lights, particles);
-      else stopEffects(lights, particles);
+      stopEffects(particles, ...bulbs);
+      if (!play || reducedMotion.matches) return;
+      bulbs.filter(light => light.getClientRects().length).forEach((light, index) => glow(light, 440, index * 100));
+      scatter(particles);
     }
 
-    button.addEventListener('click', () => show(note.hidden));
+    button.addEventListener('click', () => show(note.hidden, true));
     banner.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !note.hidden) {
-        show(false);
-        button.focus({preventScroll: true});
-      }
+      if (event.key !== 'Escape') return;
+      if (!note.hidden) button.focus({preventScroll: true});
+      show(false);
     });
   }
 
