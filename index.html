@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-s7yi/8XWmKk69LlAScQh1D+qG08DTkFS7S3o6sbiDVA=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-TvMqZjLEpZbCggthAgsnfWX2AnJxIbjCS6o+fxoQFF8=' 'sha256-CBhb0o2Ur0ph+Uuby5qjQa8LDNPw6NgP7zEToyN/MY8=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -518,13 +518,6 @@ aside {gap: 8px 24px}
   max-width: 45ch;
 }
 
-.winter-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-}
-
 .winter-spark {
   position: relative;
   padding: 9px 13px;
@@ -556,15 +549,37 @@ aside {gap: 8px 24px}
 }
 
 .winter-message {
-  max-width: 36ch;
+  position: fixed;
+  z-index: 2;
+  inset: auto 12px 12px auto;
+  margin: 0;
+  max-width: min(36ch, calc(100vw - 56px));
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 24px #0008;
   font-size: 13px;
 }
 
 .winter-message p {color: var(--muted)}
+
+@supports (position-area: inline-end) {
+  .winter-message:popover-open {
+    position-area: inline-end;
+    position-try-fallbacks: block-end span-inline-end, block-start span-inline-end;
+    inset: auto;
+    margin: 8px;
+  }
+
+  @media (max-width: 720px) {
+    .winter-message:popover-open {
+      position-area: block-start span-inline-end;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}
 
 @media (max-width: 720px) {
   .winter-overview {
@@ -2422,11 +2437,11 @@ const winterOverview = (() => {
   function markup(title, weekly) {
     return '<div class="winter-overview"><canvas class="winter-art" aria-hidden="true"></canvas>' +
       '<div class="winter-copy">' + title +
-      '<div class="winter-actions"><button type="button" class="button winter-spark" ' +
+      '<button type="button" class="button winter-spark" popovertarget="winter-message" ' +
       'aria-expanded="false" aria-controls="winter-message"><span aria-hidden="true">✦</span>Поймать искру' +
       '<span class="winter-particles" aria-hidden="true"></span></button>' +
-      '<div class="winter-message" id="winter-message" hidden><strong>Искра поймана!</strong><p>' + progress(weekly) +
-      '</p></div></div></div>' + garlandMarkup() + '</div>';
+      '<div class="winter-message" id="winter-message" popover role="status"><strong>Искра поймана!</strong><p>' +
+      progress(weekly) + '</p></div></div>' + garlandMarkup() + '</div>';
   }
 
   function canvasContext(canvas, canvasWidth, canvasHeight) {
@@ -2573,6 +2588,7 @@ const winterOverview = (() => {
     const lights = banner.querySelector('.winter-lights');
     const particles = button.querySelector('.winter-particles');
     const bulbs = Array.from(lights.querySelectorAll('.winter-glow'));
+    const nativePopover = typeof note.showPopover === 'function';
     poster(banner.querySelector('.winter-art'));
     drawWire(lights.querySelector('canvas'));
     lights.addEventListener('click', event => {
@@ -2584,20 +2600,27 @@ const winterOverview = (() => {
       scatter(sparks);
     });
 
-    function show(open, play = false) {
+    function showFallback(open) {
+      if (nativePopover) return;
       button.ariaExpanded = String(open);
       note.hidden = !open;
-      stopEffects(particles, ...bulbs);
-      if (!play || reducedMotion.matches) return;
-      bulbs.filter(light => light.getClientRects().length).forEach((light, index) => glow(light, 440, index * 100));
-      scatter(particles);
     }
 
-    button.addEventListener('click', () => show(note.hidden, true));
+    showFallback(false);
+    note.addEventListener('beforetoggle', event => {
+      button.ariaExpanded = String(event.newState === 'open');
+    });
+    button.addEventListener('click', () => {
+      showFallback(note.hidden);
+      stopEffects(particles, ...bulbs);
+      if (reducedMotion.matches) return;
+      bulbs.filter(light => light.getClientRects().length).forEach((light, index) => glow(light, 440, index * 100));
+      scatter(particles);
+    });
     banner.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (!note.hidden) button.focus({preventScroll: true});
-      show(false);
+      stopEffects(particles, ...bulbs);
+      showFallback(false);
     });
   }
 
