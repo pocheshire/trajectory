@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="eca11c9caa57ab51395b7c01e2f3018ac2876826dae70dd73662b53950b90a07">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-DouRYc3/WIaLDk8ZSDcspfUDo+LJA0+3zNvfvRDEocY=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-8fkcoKS7ai9MOJUXK56qRvcL6tLmT+lxwGF3ERbJ1Zc=' 'sha256-WENy6I3LaLmyEfhU7L8yOl89BoFNoiEAlB4m1YLM0GY=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-0hXrFYkuFXUt0y0djleamWuZ2K6DTLinSjVNQvzsSl4=' 'sha256-DouRYc3/WIaLDk8ZSDcspfUDo+LJA0+3zNvfvRDEocY=' 'sha256-ia68yw+x8TPT4xH6ywU5R4wsTQIAgXRSVk4Aaw+CxCA=' 'sha256-m/mqot9/4ojn9X1TWBjitR3LuFfscreKENjrF8xkZro=' 'sha256-WENy6I3LaLmyEfhU7L8yOl89BoFNoiEAlB4m1YLM0GY=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -3090,19 +3090,25 @@ const winterOverview = (() => {
 <script>'use strict';
 
 const easterEggs = (() => {
-  const phrases = [
-    'Назовите зарплатные ожидания', 'Вилка зависит от уровня', 'Когда готовы выйти?',
-    'Есть ли у вас другие офферы?', 'Почему решили сменить работу?', 'Пришлите резюме в PDF',
-    'Можете показать пару кейсов?', 'Готовы работать по Москве?', 'Удобно сегодня в 18:30?',
-    'Заполните короткую анкету', 'Давайте на 15 минут созвонимся', 'Расскажите о последнем проекте',
-    'С кем вы работали в команде?', 'Какой формат работы вам подходит?', 'Готовы иногда приезжать в офис?',
-    'Пришлите ссылку на портфолио', 'У вас микрофон выключен', 'У нас ещё один этап',
-    'Познакомим с руководителем', 'Тестовое обычно занимает пару часов', 'Можно сдать тестовое до понедельника?',
-    'Можете дать контакты для рекомендаций?', 'Как у вас с английским?', 'Сейчас уточню у нанимающего',
-    'Пока собираем обратную связь', 'Можем перенести на завтра?', 'Коллега пока в отпуске',
-    'Ещё не всех кандидатов посмотрели', 'Нам нужно ещё пару дней', 'Вернусь с ответом к пятнице',
-    'Позицию поставили на паузу', 'Оффер ещё на согласовании', 'Бюджет на роль пока не утвердили',
-    'Пока двигаемся с другим кандидатом', 'Сохраним ваш контакт', 'Кажется, мы вам уже писали'
+  const bingoPools = [
+    {perCard: 6, pending: [], phrases: [
+      'Передам коллегам', 'Пришлите резюме', 'Сейчас нет открытых вакансий', 'Давайте созвонимся?',
+      'Когда вам удобно?', 'Эту вакансию ведёт коллега', 'Мы с вами свяжемся', 'Спасибо за отклик',
+      'Останемся на связи', 'Вакансию закрыли', 'Приглашаем на техническое интервью', 'Ждём обратную связь',
+      'Приятно познакомиться', 'Хочу предложить вам вакансию', 'Какие у вас зарплатные ожидания?',
+      'Рассматриваете новые предложения?'
+    ]},
+    {perCard: 3, pending: [], phrases: [
+      'Вилка зависит от уровня', 'Когда готовы выйти?', 'Есть ли у вас другие офферы?',
+      'Почему решили сменить работу?', 'Можете показать пару кейсов?', 'Готовы работать по Москве?',
+      'Заполните короткую анкету', 'Расскажите о последнем проекте', 'С кем вы работали в команде?',
+      'Какой формат работы вам подходит?', 'Готовы иногда приезжать в офис?', 'Пришлите ссылку на портфолио',
+      'У вас микрофон выключен', 'У нас ещё один этап', 'Познакомим с руководителем',
+      'Тестовое обычно занимает пару часов', 'Можно сдать тестовое до понедельника?',
+      'Можете дать контакты для рекомендаций?', 'Как у вас с английским?', 'Можем перенести на завтра?',
+      'Коллега пока в отпуске', 'Оффер ещё на согласовании', 'Бюджет на роль пока не утвердили',
+      'Пока двигаемся с другим кандидатом'
+    ]}
   ];
   const lines = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6],
@@ -3147,7 +3153,6 @@ const easterEggs = (() => {
   };
   const queueVisitKey = 'trajectory:easter:queue-day';
   const checked = new Set();
-  let bingoDeck = [];
   let card = [];
   let fortuneDeck = [];
   let lastFortune;
@@ -3203,11 +3208,18 @@ const easterEggs = (() => {
   }
 
   function dealCard() {
-    if (!bingoDeck.length) {
-      const previous = new Set(card);
-      bingoDeck = shuffled(phrases).sort((a, b) => Number(previous.has(a)) - Number(previous.has(b)));
-    }
-    card = bingoDeck.splice(0, 9);
+    const previous = new Set(card);
+    const fresh = phrase => !previous.has(phrase);
+    const phrases = bingoPools.flatMap(pool => {
+      if (pool.pending.filter(fresh).length < pool.perCard) {
+        const refill = pool.phrases.filter(phrase => !pool.pending.includes(phrase));
+        pool.pending.push(...shuffled(refill));
+      }
+      const drawn = pool.pending.filter(fresh).slice(0, pool.perCard);
+      pool.pending = pool.pending.filter(phrase => !drawn.includes(phrase));
+      return drawn;
+    });
+    card = shuffled(phrases);
     checked.clear();
   }
 
