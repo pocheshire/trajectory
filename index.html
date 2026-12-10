@@ -4,7 +4,7 @@
 <meta name="google-site-verification" content="emGpsX72pky6SIebCpXO-0aPU8q6Qyy-7KP7Oa6jXFI">
 <meta name="trajectory-report-version" content="62aa05dbc295319cadeef579cbfa335c4f9e4636d79437c09a5eb93a766c9f6e">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-y22z5hVa2WYdWSjTktzPmFBuWvQUPYZswxAPiEE4bH8=' 'sha256-AsyZJ/m3nTTvlAUwQZ7hmKFREMsC2BA8jZGyzUDoCp0=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpqHeHObAxhskhrmeK/1VvQtKvmV4/8hjz6RBQzHHxQ=' 'sha256-Zswwaj8tK96xjeFkw7ZjfbcepI96NzBG1kXA4DMkglk=' 'sha256-9iFn6cviTQ1K8Vn1fOaESSFqIQMzP8H7aL6qqicL/GM=' 'sha256-URjX9d0aUHBPF1zfBWEXbhKdRNSWiHTV95Q9e55n3F4=' 'sha256-y22z5hVa2WYdWSjTktzPmFBuWvQUPYZswxAPiEE4bH8=' 'sha256-4p8LzJsx7mW/Fv3ARudaLVl0TAvNLxf4wHLTBTCFjEU=' 'sha256-X2Pw/h4BNtdUmQk2Cb/2jCWxes0dEMxuIWyZxAQC6Yk=' 'wasm-unsafe-eval' https://docs.google.com/spreadsheets/ https://accounts.google.com/gsi/ https://apis.google.com; connect-src https://accounts.google.com/gsi/ https://sheets.googleapis.com https://www.googleapis.com/drive/ https://www.googleapis.com/download/drive/ https://content.googleapis.com https://docs.google.com/spreadsheets/ https://drive.google.com https://drive.usercontent.google.com https://*.googleusercontent.com https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; frame-src https://accounts.google.com/gsi/ https://docs.google.com/picker; style-src 'unsafe-inline' https://accounts.google.com/gsi/; img-src data: https://ssl.gstatic.com; worker-src blob:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000"><title>Траектория · Поиск работы</title>
 <style>.application-create-action{margin:-9px 0 18px;display:flex;justify-content:flex-end}
 #new-application{padding:0;max-width:960px}
@@ -405,6 +405,134 @@ aside {gap: 8px 24px}
   .source-strip button, .reason, .attention-compact, .registry-filters :is(select,input),
   .registry-modes button, .conversion-controls :is(select,input) {min-height: 44px}
   .registry-search input, .registry-filters select, .conversion-controls :is(select,input) {font-size: 16px}
+}
+</style>
+<style>.winter-overview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 284px;
+  margin-bottom: var(--page-section);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #191819, #101011 60%, #1b191b);
+  overflow: hidden;
+}
+
+.winter-art, .winter-lights {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  width: min(60%, 720px);
+  height: auto;
+  pointer-events: none;
+}
+
+.winter-art {bottom: 0}
+.winter-lights {top: 0}
+
+.winter-copy {
+  padding: 28px clamp(20px, 3.5vw, 46px);
+  max-width: 720px;
+}
+
+.winter-overview .page-title {
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.winter-overview .page-title h1 {
+  display: inline-block;
+  max-width: 20ch;
+  padding: .08em .26em .15em .16em;
+  color: #141215;
+  background: #ede5d9;
+  font: 850 clamp(36px, 5.2vw, 72px)/1.01 system-ui, sans-serif;
+  letter-spacing: -.069em;
+  word-spacing: .07em;
+  transform-origin: left center;
+  transform: rotate(-1.7deg);
+  clip-path: polygon(0 5%, 96% 0, 100% 17%, 99% 92%, 41% 100%, 0 96%);
+  text-wrap: balance;
+}
+
+.winter-overview .date-label {
+  padding-bottom: 0;
+  color: var(--muted);
+}
+
+.winter-overview .subtitle {
+  margin-top: 16px;
+  max-width: 45ch;
+}
+
+.winter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.winter-spark {
+  position: relative;
+  padding: 9px 13px;
+  min-height: 44px;
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.winter-spark span {
+  color: var(--accent);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.winter-spark[aria-expanded=true] {border-color: var(--accent)}
+
+.winter-particles {
+  position: absolute;
+  top: 50%;
+  left: 36%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  box-shadow: -32px -17px #ffdb9d, -13px -28px #ffdb9d, 15px -23px #fff0cf,
+    34px -15px #e8a7bd, -34px 13px #fff0cf, -14px 18px #e8a7bd, 18px 17px #ffdb9d;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.winter-message {
+  max-width: 36ch;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.winter-message p {color: var(--muted)}
+
+@media (max-width: 720px) {
+  .winter-overview {
+    align-items: start;
+    min-height: 240px;
+  }
+
+  .winter-copy {padding: 36px 15px 20px}
+  .winter-overview .page-title h1 {font-size: clamp(29px, 7.7vw, 52px)}
+  .winter-overview .page-title {gap: 8px}
+  .winter-art {width: min(88%, 450px); opacity: .72}
+  .winter-lights {width: 57%; top: -3px}
+}
+
+@media (forced-colors: active) {
+  .winter-overview .page-title h1 {color: CanvasText; background: Canvas}
+  .winter-art, .winter-lights {display: none}
 }
 </style>
 <style>.offline [hidden]{display:none!important}.offline .sync{flex-wrap:wrap}.offline #connect .actions .primary{margin-top:0}.web-documents{margin:0 clamp(16px,4vw,48px) 28px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.web-documents p{margin:0 0 8px;max-width:85ch}.web-documents details{margin:8px 0}.web-documents summary{cursor:pointer}.web-documents details p:first-of-type{margin-top:10px}</style></head>
@@ -2193,6 +2321,226 @@ function sourcesView(){
 }
 </script>
 <script>'use strict';
+
+const winterOverview = (() => {
+  const width = 720;
+  const height = 290;
+  const tau = 2 * Math.PI;
+
+  function active(day) {
+    const monthDay = day.slice(5);
+    return monthDay.startsWith('12-') || (monthDay >= '01-01' && monthDay <= '01-14');
+  }
+
+  function progress(weekly) {
+    const advanced = weekly?.status === 'compared' && !weekly.outside ? weekly.advanced?.length : 0;
+    if (advanced) {
+      return 'За семь дней ' + advanced + ' ' +
+        plural(advanced, 'отклик продвинулся', 'отклика продвинулись', 'откликов продвинулись') + ' по воронке.';
+    }
+    const dated = weekly?.status !== 'stale' ? weekly?.dated?.length : 0;
+    if (dated) {
+      return 'За семь дней ' + plural(dated, 'начат', 'начато', 'начато') + ' ' + dated + ' ' +
+        plural(dated, 'новый отклик', 'новых отклика', 'новых откликов') + '.';
+    }
+    return 'Пусть в новом году будет больше разговоров, которые хочется продолжить.';
+  }
+
+  function markup(title, weekly) {
+    return '<div class="winter-overview"><canvas class="winter-art" aria-hidden="true"></canvas>' +
+      '<canvas class="winter-lights" aria-hidden="true"></canvas>' +
+      '<div class="winter-copy">' + title +
+      '<div class="winter-actions"><button type="button" class="button winter-spark" ' +
+      'aria-expanded="false" aria-controls="winter-message"><span aria-hidden="true">✦</span>Поймать искру' +
+      '<span class="winter-particles" aria-hidden="true"></span></button>' +
+      '<div class="winter-message" id="winter-message" hidden><strong>Искра поймана!</strong><p>' + progress(weekly) +
+      '</p></div></div></div></div>';
+  }
+
+  function canvasContext(canvas, canvasWidth, canvasHeight) {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = canvasWidth * scale;
+    canvas.height = canvasHeight * scale;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.scale(scale, scale);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    return context;
+  }
+
+  function path(context, points, {fill, stroke, weight = 1, closed = false}) {
+    context.beginPath();
+    points.forEach(([x, y], i) => i ? context.lineTo(x, y) : context.moveTo(x, y));
+    if (closed) context.closePath();
+    if (fill) {
+      context.fillStyle = fill;
+      context.fill();
+    }
+    if (stroke) {
+      context.strokeStyle = stroke;
+      context.lineWidth = weight;
+      context.stroke();
+    }
+  }
+
+  function dot(context, x, y, radius, fill, stroke) {
+    context.beginPath();
+    context.arc(x, y, radius, 0, tau);
+    if (fill) {
+      context.fillStyle = fill;
+      context.fill();
+    }
+    if (stroke) {
+      context.strokeStyle = stroke;
+      context.lineWidth = 0.9;
+      context.stroke();
+    }
+  }
+
+  function snowflake(context, x, y, radius, angle) {
+    context.save();
+    context.translate(x, y);
+    context.rotate(angle);
+    for (let i = 0; i < 6; i++) {
+      context.rotate(Math.PI / 3);
+      path(context, [[0, 0], [radius, 0]], {stroke: '#f1e4d1c9'});
+      path(context, [[radius * 0.52, -radius * 0.22], [radius * 0.75, 0], [radius * 0.52, radius * 0.22]],
+        {stroke: '#f1e4d1c9'});
+    }
+    context.restore();
+  }
+
+  function poster(canvas) {
+    const context = canvasContext(canvas, width, height);
+    if (!context) return;
+
+    context.save();
+    context.translate(485, 153);
+    context.rotate(-0.15);
+    const paper = [[-131, -78], [-69, -107], [61, -99], [151, -77], [182, -22],
+      [158, 109], [-98, 119], [-156, 63]];
+    path(context, paper, {fill: '#252327', closed: true});
+    context.clip();
+    for (let x = -155; x <= 182; x += 6) {
+      for (let y = -106; y <= 119; y += 6) {
+        const radius = 0.8 + (x + 155) / 300 + 0.4 * Math.sin(x + y);
+        dot(context, x + Math.sin(y) * 2, y, radius, '#555055');
+      }
+    }
+    context.restore();
+
+    context.save();
+    context.translate(369, 119);
+    context.rotate(-0.22);
+    path(context, [[-63, -51], [-27, -72], [32, -66], [61, -28], [59, 38], [21, 64], [-45, 54], [-68, 11]],
+      {fill: '#77716b', stroke: '#171619', weight: 3, closed: true});
+    dot(context, 0, 0, 42, '#1c1a1e');
+    [32, 24, 16].forEach(radius => dot(context, 0, 0, radius, null, '#696163'));
+    dot(context, 0, 0, 8, '#d6a86a');
+    dot(context, 0, 0, 2, '#1c1a1e');
+    context.restore();
+
+    context.save();
+    context.translate(482, 150);
+    context.rotate(-0.27);
+    const sticker = [[0, -72], [22, -42], [64, -40], [52, -7], [74, 22], [36, 34],
+      [17, 72], [-13, 51], [-49, 63], [-55, 29], [-78, 4], [-52, -21], [-53, -56], [-24, -45]];
+    path(context, sticker, {fill: '#d8a860', stroke: '#171619', weight: 4, closed: true});
+    path(context, sticker.map(([x, y]) => [x * 0.88, y * 0.88]),
+      {stroke: '#76562f', weight: 1.1, closed: true});
+    path(context, [[-23, 24], [20, -23], [-5, -23]], {stroke: '#242024', weight: 7});
+    path(context, [[20, -23], [20, 2]], {stroke: '#242024', weight: 7});
+    context.restore();
+
+    context.beginPath();
+    context.moveTo(219, 224);
+    context.bezierCurveTo(308, 293, 457, 244, 512, 189);
+    context.bezierCurveTo(561, 140, 591, 101, 690, 114);
+    context.strokeStyle = '#d7c8b68c';
+    context.lineWidth = 1.6;
+    context.stroke();
+    snowflake(context, 263, 140, 14, 0.13);
+    snowflake(context, 609, 186, 12, 0.41);
+    snowflake(context, 561, 243, 8, 0.28);
+    snowflake(context, 665, 141, 6, 0.28);
+    for (let i = 0; i < 42; i++) {
+      const x = 200 + (i * 331) % 502;
+      const y = 33 + (i * 137 + i * i) % 236;
+      dot(context, x, y, 0.6 + i % 4 * 0.32, i % 5 ? '#e5dbce55' : '#f8ead9bd');
+    }
+  }
+
+  function garland(canvas) {
+    const context = canvasContext(canvas, width, 108);
+    if (!context) return;
+    const cable = t => 13 + 210 * t * (1 - t) + 10 * t;
+    const wire = Array.from({length: 51}, (_, i) => [i * width / 50, cable(i / 50)]);
+    path(context, wire, {stroke: '#0a0a0b', weight: 4});
+    path(context, wire, {stroke: '#aa8260', weight: 1.25});
+    const colors = ['#ffc57d', '#ffdda3', '#edd0b8', '#ffd690', '#ffe4ba', '#ffc584', '#efc3b0', '#ffe4b9', '#ffc881'];
+    colors.forEach((color, i) => {
+      const t = (i + 1) / (colors.length + 1);
+      context.save();
+      context.translate(t * width, cable(t));
+      context.rotate((t - 0.5) * 0.54);
+      const glow = context.createRadialGradient(0, 14, 1, 0, 14, 25);
+      glow.addColorStop(0, color + '88');
+      glow.addColorStop(0.35, color + '43');
+      glow.addColorStop(1, color + '00');
+      dot(context, 0, 14, 25, glow);
+      path(context, [[0, -1], [0, 6]], {stroke: '#8a6c58', weight: 2});
+      context.fillStyle = '#7b6253';
+      context.fillRect(-3, 5, 6, 4);
+      context.beginPath();
+      context.moveTo(-2.6, 8);
+      context.bezierCurveTo(-3.4, 12, -6.5, 16, -3.2, 20.2);
+      context.bezierCurveTo(-1.6, 22.8, 1.8, 22.8, 3.2, 20.2);
+      context.bezierCurveTo(6.5, 16, 3.4, 12, 2.6, 8);
+      context.closePath();
+      context.fillStyle = color;
+      context.fill();
+      path(context, [[-0.8, 11], [-1.6, 17]], {stroke: '#fff3d8'});
+      context.restore();
+    });
+  }
+
+  function mount(container) {
+    const banner = container.querySelector('.winter-overview');
+    if (!banner) return;
+    const button = banner.querySelector('.winter-spark');
+    const note = banner.querySelector('.winter-message');
+    const lights = banner.querySelector('.winter-lights');
+    const particles = banner.querySelector('.winter-particles');
+    poster(banner.querySelector('.winter-art'));
+    garland(lights);
+
+    function show(open) {
+      button.setAttribute('aria-expanded', String(open));
+      note.hidden = !open;
+      lights.getAnimations().forEach(animation => animation.cancel());
+      particles.getAnimations().forEach(animation => animation.cancel());
+      if (open && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        lights.animate([{filter: 'brightness(1)'}, {filter: 'brightness(1.75)', offset: 0.23},
+          {filter: 'brightness(1)'}], {duration: 1050, easing: 'ease-out'});
+        particles.animate([{opacity: 0, scale: 0.3}, {opacity: 1, offset: 0.24}, {opacity: 0, scale: 1.65}],
+          {duration: 650, easing: 'ease-out'});
+      }
+    }
+
+    button.addEventListener('click', () => show(note.hidden));
+    banner.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !note.hidden) {
+        show(false);
+        button.focus({preventScroll: true});
+      }
+    });
+  }
+
+  return {active, markup, mount};
+})();
+</script>
+<script>'use strict';
 const $ = s => document.querySelector(s);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
@@ -2434,6 +2782,10 @@ function heading(title,subtitle,{date=false,action=''}={}){
   return '<div class="page-title'+(action?' page-title-with-action':'')+'"><div><h1>'+title+'</h1><p class="subtitle">'+esc(subtitle)+'</p></div>'+
     (date?'<div class="date-label">'+icon('calendar')+headingDateFormat.format(new Date(data.today+'T00:00:00Z'))+'</div>':'')+action+'</div>';
 }
+function overviewHeading(title,subtitle,options){
+  const markup=heading(title,subtitle,options);
+  return view==='overview'&&winterOverview.active(calendarDay())?winterOverview.markup(markup,data?.weekly):markup;
+}
 function stat(label,value,target,previous,{base,ratio,detail,context=false}={}){
   const delta=Number.isInteger(previous)?value-previous:null;
   const change=delta===null?'<span aria-label="Нет сопоставимого снимка">—</span>':
@@ -2554,7 +2906,7 @@ function overview(){
       '<small>'+esc(actionDeadline(action))+'</small></li>';
   }).join('');
   const count=pending.length+' '+plural(pending.length,'отклик требует','отклика требуют','откликов требуют')+' внимания';
-  return heading('Обзор поиска','',{date:true})+
+  return overviewHeading('Обзор поиска','',{date:true})+
     '<button type="button" class="button attention-compact" data-queue-kind="all">'+(pending.length?count:'Активных действий нет')+icon('arrow')+'</button>'+
     '<div class="page-grid overview-label"><div class="main-span"><h2>Показатели поиска</h2><p class="dim">Ответы и этапы — отметки из таблицы</p></div>'+
     '<p class="dim side-span">'+(baseline?'Сравнение со снимком от '+esc(shortDate(baseline.stamp.slice(0,10))):'Нет сопоставимого снимка за неделю')+'</p></div>'+
@@ -2718,11 +3070,12 @@ function render(){
   if(!data){
     $('#sync-time').textContent='';$('#queue-count').textContent='';
     $('#content').innerHTML=offlineDashboard
-      ? heading('Откройте таблицу с откликами','Вставьте ссылку на Google Таблицу или выберите XLSX.')+
+      ? overviewHeading('Откройте таблицу с откликами','Вставьте ссылку на Google Таблицу или выберите XLSX.')+
         '<div class="actions"><button class="primary" data-source>Подключить таблицу</button>'+
         '<button class="button" data-import-xlsx>Выбрать XLSX</button></div>'
-      : heading('Подключите свою таблицу','Вставьте ссылку на Google Таблицу, где вы ведёте отклики. Дашборд рассчитает показатели по первому листу.')+
+      : overviewHeading('Подключите свою таблицу','Вставьте ссылку на Google Таблицу, где вы ведёте отклики. Дашборд рассчитает показатели по первому листу.')+
         '<button class="primary" data-source>Подключить таблицу</button>';
+    winterOverview.mount($('#content'));
     return;
   }
   $('#queue-count').textContent=queue().length;
@@ -2730,6 +3083,7 @@ function render(){
   if(offlineDashboard)$('#sync-time').title=data.sourceName;
   if(view==='newApplication'){NewApplication.renderPage(data);return;}
   $('#content').innerHTML=detailView?detail(Number(location.hash.split('/')[1])):view==='analytics'?analytics():view==='overview'?overview():registry();
+  if(view==='overview')winterOverview.mount($('#content'));
   if(view==='analytics')loadConversionHistory();
   if(view==='queue'||view==='applications')drawList();
 }
